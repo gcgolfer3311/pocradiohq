@@ -232,6 +232,8 @@ function brandify(html, { prefix, bench, kind, rel }) {
       html = html.replace(heroEnd, m => m + stamp);
       foot = (entry ? faqBlock(entry) + '\n' : '') + authorCard(prefix) + '\n' + foot + (entry ? '\n' + buyBar(entry) : '');
       if (entry) html = html.replace('</head>', () => `${faqSchema(entry)}\n</head>`).replace(/<body([^>]*)>/, '<body$1 class="has-buybar">');
+    } else if (kind === 'review' && /data-review-status="in-progress"/.test(html)) {
+      html = html.replace(heroEnd, `$1\n    <div class="spec-note"><strong>Review in progress · on the bench now</strong>We're testing this radio hands-on right now. Specs below are the manufacturer's; our score, measurements and verdict are added when testing is done. <a href="${prefix}how-we-test.html">How we test</a> · <a href="${prefix}index.html#bench">Radios we have tested</a></div>`);
     } else if (kind === 'review') {
       html = html.replace(heroEnd, `$1\n    <div class="spec-note"><strong>Spec-based overview · not yet bench tested</strong>This page is built from manufacturer specs and published information. We haven't tested this radio ourselves yet, so it carries no score. <a href="${prefix}how-we-test.html">How we test</a> · <a href="${prefix}index.html#bench">Radios we have tested</a></div>`);
     }

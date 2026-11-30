@@ -197,6 +197,15 @@
   .holiday strong{display:block;font:800 1.35rem/1.2 var(--disp);color:var(--text);margin-bottom:4px;}
   .holiday-sub{display:block;font-size:.92rem;color:var(--sub);}
   .holiday-cta{display:flex;gap:10px;flex-wrap:wrap;}
+  .onbench{padding:34px 0;border-bottom:1px solid var(--line);}
+  .onbench-in{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center;}
+  .onbench img{width:100%;height:180px;object-fit:cover;object-position:center 40%;border-radius:10px;border:1px solid var(--line2);display:block;}
+  .onbench .live{font:600 .66rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+  .onbench .live i{width:8px;height:8px;border-radius:50%;background:#ff5a4a;animation:obpulse 1.4s infinite;}
+  @keyframes obpulse{50%{opacity:.25}}
+  .onbench h2{font-size:1.6rem;margin:0 0 8px;}
+  .onbench p{margin:0 0 14px;max-width:62ch;}
+  @media(max-width:700px){.onbench-in{grid-template-columns:1fr;}.onbench img{height:200px;}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QHPFB16VF4"></script>
@@ -236,6 +245,18 @@
   <div class="wrapx holiday-in">
     <div><span class="kicker" style="margin:0 0 6px;">Black Friday · Cyber Monday</span><strong>Shopping for a radio this week?</strong><span class="holiday-sub">Prices checked by hand on every bench-tested radio, plus who each one is the right gift for.</span></div>
     <div class="holiday-cta"><a class="btn" href="./deals.html">See the deals</a><a class="btn btn-ghost" href="./guides/walkie-talkie-gift-guide.html">Gift guide</a></div>
+  </div>
+</section>
+
+<section class="onbench" aria-label="On the bench now">
+  <div class="wrapx onbench-in">
+    <a href="./reviews/alervites-at1-review.html"><img src="./images/card_alervites_at1.jpg" width="896" height="672" alt="Baofeng Alervites PoC-AT1 just arrived for testing" loading="lazy"></a>
+    <div>
+      <div class="live"><i></i>On the bench now</div>
+      <h2>Just in: Baofeng's Alervites AT1</h2>
+      <p>The best-known name in budget radio, now with a PoC walkie talkie: $125.99 for a pair, data included, renewal promised at no extra cost. We're testing it hands-on now. Full review and video in mid-December.</p>
+      <div class="holiday-cta"><a class="btn" href="./reviews/alervites-at1-review.html">What we're testing</a><a class="btn btn-ghost" href="#community">Get notified</a></div>
+    </div>
   </div>
 </section>
 

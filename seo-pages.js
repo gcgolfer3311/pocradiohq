@@ -371,6 +371,7 @@ function buildSeoPages({ distDir, bench, SITE, BUILD_DATE }) {
 
   <section class="block">
     <h2>Not tested yet</h2>
+    <p><strong>On the bench now:</strong> the <a href="../reviews/alervites-at1-review.html">Baofeng Alervites AT1</a>. It arrived November 30; full review and score in mid-December.</p>
     <p>These are on our radar. Each has a spec overview with no score until we've used one: ${bench.radar.map(r => `<a href="../${r.path}">${r.name}</a>`).join(', ')}. Shopping a big-name brand? See <a href="./rapid-radios-alternatives.html">Rapid Radios alternatives</a> and <a href="./peakptt-alternatives.html">PeakPTT alternatives</a>.</p>
   </section>
 `}));
