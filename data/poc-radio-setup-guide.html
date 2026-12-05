@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PoC Radio Setup Guide: Just Bought One, Now What?</title>
-<meta name="description" content="Just bought a PoC radio? Step-by-step setup: SIM activation, app pairing, groups, range testing and fixes for common problems.">
+<title>How to Set Up and Program a PoC Radio (Step by Step)</title>
+<meta name="description" content="How to set up and program a PoC radio: SIM and service, creating groups in the app, adding radios, range testing, and fixes for common problems. Plain steps.">
 <link rel="canonical" href="https://pocradiohq.com/guides/poc-radio-setup-guide.html">
-<meta property="og:title" content="POC Radio Setup Guide (2026) | POC Radio HQ">
-<meta property="og:description" content="I just bought a POC radio, now what? The complete setup walkthrough — activation, app pairing, channels, range testing, and common fixes.">
+<meta property="og:title" content="How to Set Up and Program a PoC Radio (Step by Step)">
+<meta property="og:description" content="Just bought a PoC radio? How SIM service works, how to create groups and add radios, and quick fixes when it won't connect.">
 <meta property="og:url" content="https://pocradiohq.com/guides/poc-radio-setup-guide.html">
 <link rel="stylesheet" href="../styles.css">
 <script type="application/ld+json">
@@ -36,32 +36,7 @@
 }
 </script>
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Do I need to activate a SIM card in my POC radio?",
-      "acceptedAnswer": {"@type":"Answer","text":"Most consumer POC radios ship with a pre-activated data SIM already installed — you don't need to buy or activate anything separately for the first year. Check your radio's app or on-screen status bar for a signal/SIM indicator to confirm it's active."}
-    },
-    {
-      "@type": "Question",
-      "name": "Why won't my POC radio connect after unboxing?",
-      "acceptedAnswer": {"@type":"Answer","text":"The most common cause is a weak WiFi or cellular signal during first-time activation. Move near a window or outdoors, power cycle the radio, and give it 2-3 minutes to register on the network. If it still won't connect, confirm you're on 2.4GHz WiFi rather than 5GHz — several POC radios only support 2.4GHz."}
-    },
-    {
-      "@type": "Question",
-      "name": "Can I use a POC radio without downloading an app?",
-      "acceptedAnswer": {"@type":"Answer","text":"Yes, for radios with a self-contained POC system — the ChoYong WT2, Hytera PNC360S, and Motorola WAVE PTX hardware all manage channels on-device or through the manufacturer's own network without a separate consumer app. Android-based radios like the Inrico T320 and TIDRADIO TD-M2 Pro do need an app (Zello or Odmaster) to create and manage channels."}
-    },
-    {
-      "@type": "Question",
-      "name": "How do I add someone to my POC radio channel?",
-      "acceptedAnswer": {"@type":"Answer","text":"In app-based systems (Zello, Odmaster), send a channel invite or share a join code from within the app — the other person needs the same app installed. On enterprise platforms (Horizon, WAVE PTX), an admin adds users through the web dispatch console."}
-    }
-  ]
-}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do PoC radios require a subscription?", "acceptedAnswer": {"@type": "Answer", "text": "Most consumer PoC radios have no monthly fee. They include a SIM with a year of service, then renew yearly: about $10 for the Radtel P8, $9.99 for the TIDRADIO TD-M2 Pro, $25 for the Herda HP1 (or use your own SIM), and $0 for the CARRBORG X13, whose seller lists lifetime data. Business platforms such as PeakPTT bill monthly."}}, {"@type": "Question", "name": "How do I program a PoC radio?", "acceptedAnswer": {"@type": "Answer", "text": "Most PoC radios don't need programming like a ham or GMRS radio. Groups (the PoC version of channels) are created on the PoC platform: in the maker's app (Odmaster for the TIDRADIO TD-M2 Pro, Ola Radio for the Alervites AT1), in a web account (Herda ships a GXIN login with the HP1), or on the radio itself (ChoYong WT2). Create a group, add each radio, and they can talk."}}, {"@type": "Question", "name": "Do I need to activate a SIM card in my POC radio?", "acceptedAnswer": {"@type": "Answer", "text": "Most consumer POC radios ship with a pre-activated data SIM already installed — you don't need to buy or activate anything separately for the first year. Check your radio's app or on-screen status bar for a signal/SIM indicator to confirm it's active."}}, {"@type": "Question", "name": "Why won't my POC radio connect after unboxing?", "acceptedAnswer": {"@type": "Answer", "text": "The most common cause is a weak WiFi or cellular signal during first-time activation. Move near a window or outdoors, power cycle the radio, and give it 2-3 minutes to register on the network. If it still won't connect, confirm you're on 2.4GHz WiFi rather than 5GHz — several POC radios only support 2.4GHz."}}, {"@type": "Question", "name": "Can I use a POC radio without downloading an app?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for radios with a self-contained POC system — the ChoYong WT2, Hytera PNC360S, and Motorola WAVE PTX hardware all manage channels on-device or through the manufacturer's own network without a separate consumer app. Android-based radios like the Inrico T320 and TIDRADIO TD-M2 Pro do need an app (Zello or Odmaster) to create and manage channels."}}, {"@type": "Question", "name": "How do I add someone to my POC radio channel?", "acceptedAnswer": {"@type": "Answer", "text": "In app-based systems (Zello, Odmaster), send a channel invite or share a join code from within the app — the other person needs the same app installed. On enterprise platforms (Horizon, WAVE PTX), an admin adds users through the web dispatch console."}}]}
 </script>
 <style>
   .step-list{counter-reset:step;margin-top:18px;}
@@ -216,6 +191,17 @@
       <li>Test call completed with the other person — both directions</li>
       <li>Channel name and invite code written down somewhere you won't lose it</li>
     </ul>
+  </section>
+
+  <section class="block">
+    <h2>Questions</h2>
+    <style>.faq-item{padding:14px 0;border-bottom:1px solid var(--line);}.faq-item h3{font-size:1.05rem;margin-bottom:6px;}.faq-item p{margin:0;}</style>
+    <div class="faq-item"><h3>Do PoC radios require a subscription?</h3><p>Most consumer PoC radios have no monthly fee. They include a SIM with a year of service, then renew yearly: about $10 for the Radtel P8, $9.99 for the TIDRADIO TD-M2 Pro, $25 for the Herda HP1 (or use your own SIM), and $0 for the CARRBORG X13, whose seller lists lifetime data. Business platforms such as PeakPTT bill monthly.</p></div>
+    <div class="faq-item"><h3>How do I program a PoC radio?</h3><p>Most PoC radios don't need programming like a ham or GMRS radio. Groups (the PoC version of channels) are created on the PoC platform: in the maker's app (Odmaster for the TIDRADIO TD-M2 Pro, Ola Radio for the Alervites AT1), in a web account (Herda ships a GXIN login with the HP1), or on the radio itself (ChoYong WT2). Create a group, add each radio, and they can talk.</p></div>
+    <div class="faq-item"><h3>Do I need to activate a SIM card in my POC radio?</h3><p>Most consumer POC radios ship with a pre-activated data SIM already installed — you don't need to buy or activate anything separately for the first year. Check your radio's app or on-screen status bar for a signal/SIM indicator to confirm it's active.</p></div>
+    <div class="faq-item"><h3>Why won't my POC radio connect after unboxing?</h3><p>The most common cause is a weak WiFi or cellular signal during first-time activation. Move near a window or outdoors, power cycle the radio, and give it 2-3 minutes to register on the network. If it still won't connect, confirm you're on 2.4GHz WiFi rather than 5GHz — several POC radios only support 2.4GHz.</p></div>
+    <div class="faq-item"><h3>Can I use a POC radio without downloading an app?</h3><p>Yes, for radios with a self-contained POC system — the ChoYong WT2, Hytera PNC360S, and Motorola WAVE PTX hardware all manage channels on-device or through the manufacturer's own network without a separate consumer app. Android-based radios like the Inrico T320 and TIDRADIO TD-M2 Pro do need an app (Zello or Odmaster) to create and manage channels.</p></div>
+    <div class="faq-item"><h3>How do I add someone to my POC radio channel?</h3><p>In app-based systems (Zello, Odmaster), send a channel invite or share a join code from within the app — the other person needs the same app installed. On enterprise platforms (Horizon, WAVE PTX), an admin adds users through the web dispatch console.</p></div>
   </section>
 
   <section class="block" style="border-bottom:none;">

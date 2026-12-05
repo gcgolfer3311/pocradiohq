@@ -164,3 +164,12 @@ table{border-collapse:collapse;}
 .answer strong{font:600 .68rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-right:6px;}
 .author-card h3 a{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;}
 .spec-note + .updated{font:500 .72rem/1.4 var(--mono);letter-spacing:.06em;color:var(--m2);text-transform:uppercase;margin:10px 0 0;}
+.more-reviews{border-top:1px solid var(--line);padding:34px 0 10px;}
+.more-in{max-width:1100px;margin:0 auto;padding:0 20px;}
+.more-h{font:600 .7rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;}
+.more-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;}
+.more-grid a{display:block;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;text-decoration:none;}
+.more-grid a:hover{border-color:var(--accent);}
+.more-grid b{display:block;color:var(--text);font-size:.95rem;margin-bottom:4px;}
+.more-grid span{font:500 .7rem/1.3 var(--mono);color:var(--m2);letter-spacing:.04em;}
+.more-foot{margin-top:14px;font-size:.88rem;}

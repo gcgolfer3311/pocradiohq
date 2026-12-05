@@ -376,8 +376,97 @@ function buildSeoPages({ distDir, bench, SITE, BUILD_DATE }) {
   </section>
 `}));
 
+  // 4b. Pillar page: what is a PoC radio (targets "poc radio", "poc walkie talkie" and the common questions)
+  const renewals = bench.tested.filter(r => r.cost).sort((a, b) => a.cost.renew - b.cost.renew);
+  const cheapest = [...bench.tested].filter(r => r.cost).sort((a, b) => threeYr(a.cost, 4) - threeYr(b.cost, 4))[0];
+  const topPick = [...bench.tested].sort((a, b) => b.score - a.score)[0];
+  const wiFaq = [
+    ['What is a PoC radio?', 'A PoC (push-to-talk over cellular) radio is a walkie talkie that sends your voice over the 4G LTE cell network or WiFi instead of radio-to-radio. Press the button and everyone in your group hears you, whether they are across the street or across the country, as long as both radios have signal.'],
+    ['How far can a PoC radio reach?', 'Anywhere both radios have cell or WiFi signal: across a city, across states, or between countries. Range is set by network coverage, not by power or antennas. With no signal at all, a PoC radio cannot talk unless it also has a radio mode such as FRS or analog UHF.'],
+    ['Do you need a license for a PoC radio?', 'No. PoC radios use cellular data like a phone, so no FCC license is needed. Only extra radio modes on some models need one: GMRS requires an FCC license, while FRS is license-free.'],
+    ['Do PoC radios require a subscription?', `Most consumer PoC radios have no monthly fee. They include a SIM with service, then renew yearly: ${renewals.map(r => `${r.name} ${r.cost.renew === 0 ? '$0 (seller lists lifetime data)' : money(r.cost.renew)}`).join(', ')}. Business platforms such as PeakPTT bill monthly per radio.`],
+    ['Is a PoC radio better than a phone app like Zello?', 'A phone app is free if everyone has a smartphone. A PoC radio adds a physical talk button, a louder speaker, its own battery and SIM, and works for kids or crews who should not need a phone. See our Zello vs PoC radio comparison.'],
+    ['Is there a delay on PoC radios?', 'Yes. Voice travels through the network and a server, so there is a short gap after pressing talk. We measured about 1 to 2 seconds on the Radtel P8 and Herda HP1.'],
+    ['Do PoC radios have GPS?', 'Some do. GPS and SOS are common on business models (the Wouxun KG-WV9 is listed with both), while many budget radios skip GPS or sell it as a separate version, as Radtel does with the P8.'],
+    ['What is the best PoC radio?', `Of the radios we have tested by hand, the ${topPick.name} ranks highest. The ${cheapest.name} is the cheapest to own over three years. See our full ranking of tested radios.`]
+  ];
+  write('what-is-a-poc-radio', page({ ...ctx, slug: 'what-is-a-poc-radio', crumb: 'What is a PoC radio?',
+    title: 'What Is a PoC Radio? Push-to-Talk Over Cellular Explained',
+    desc: 'What a PoC radio is, how push-to-talk over cellular works, range, license, real costs, delay, and how PoC compares with GMRS, ham and phone apps.',
+    img: by['radtel-p8'].img, faq: wiFaq,
+    extraSchema: [{ "@context": "https://schema.org", "@type": "DefinedTerm", "name": "PoC radio", "alternateName": ["Push-to-talk over cellular radio", "PTT over cellular", "network radio", "nationwide walkie talkie"], "description": wiFaq[0][1], "url": `${SITE}/guides/what-is-a-poc-radio.html` }],
+    body: `
+  <div class="review-hero">
+    <span class="badge">Guide · the basics</span>
+    <h1>What is a PoC radio?</h1>
+    <p class="updated">Updated ${comp.checked} · By Michael Smith, KM7FMJ</p>
+    <div class="verdict-box" style="margin-top:18px;"><p style="margin:0;"><strong>Short answer:</strong> a PoC (push-to-talk over cellular) radio is a walkie talkie that talks over the 4G LTE cell network instead of radio waves between handsets. It works like a regular walkie talkie, press and talk, but reaches anywhere both radios have signal, needs no license, and usually costs $10 to $25 a year to keep running after the first year.</p></div>
+  </div>
+
+  <section class="block">
+    <h2>How push-to-talk over cellular works</h2>
+    <ol>
+      <li><strong>You press the talk button.</strong> The radio records your voice and sends it as data over LTE or WiFi, using the SIM card inside it.</li>
+      <li><strong>A PoC server relays it.</strong> The radio maker's platform (for example GXIN, Odmaster or Ola Radio) receives the audio and knows which radios are in your group.</li>
+      <li><strong>Every radio in the group plays it.</strong> They can be in the next room or another state. Distance makes no difference as long as each radio has signal.</li>
+    </ol>
+    <p>Because the voice takes that trip through the network, every PoC radio has a short delay. We measured 1 to 2 seconds on the radios we have timed. <a href="./poc-radio-ptt-delay.html">PTT delay, measured</a>.</p>
+  </section>
+
+  <section class="block">
+    <h2>PoC vs GMRS, ham and phone apps</h2>
+    <div class="tblx"><table class="ct">
+      <thead><tr><th></th><th>PoC radio</th><th>GMRS / FRS</th><th>Ham (amateur)</th><th>Phone app (Zello)</th></tr></thead>
+      <tbody>
+        <tr><td>Range</td><td class="w">Anywhere with cell signal</td><td>A few miles (more with repeaters)</td><td>Miles to worldwide, by band and skill</td><td class="w">Anywhere with signal</td></tr>
+        <tr><td>Works with no network</td><td>No (unless dual-mode)</td><td class="w">Yes</td><td class="w">Yes</td><td>No</td></tr>
+        <tr><td>License</td><td class="w">None</td><td>GMRS: FCC license; FRS: none</td><td>FCC exam</td><td class="w">None</td></tr>
+        <tr><td>Ongoing cost</td><td>~$0–25 a radio per year</td><td class="w">None</td><td class="w">None</td><td>Free (personal) or per user</td></tr>
+        <tr><td>Delay</td><td>About 1–2 s</td><td class="w">Near instant</td><td class="w">Near instant</td><td>About 1–2 s</td></tr>
+        <tr><td>Best for</td><td>Families, road trips, crews spread out</td><td>Camping, local groups</td><td>Hobbyists, emergencies</td><td>People who all have smartphones</td></tr>
+      </tbody>
+    </table></div>
+    <p>More: <a href="../blog/poc-vs-gmrs-how-to-decide.html">PoC vs GMRS</a> · <a href="./zello-vs-poc-radio.html">Zello vs a PoC radio</a> · <a href="./poc-radio-for-hobbyists.html">PoC for hams</a></p>
+  </section>
+
+  <section class="block">
+    <h2>What a PoC radio costs</h2>
+    <p>You buy the radios (usually in pairs, since you need two to talk), and most include a SIM with the first year of service. After that, renewal is yearly, not monthly, on the radios we have tested:</p>
+    <div class="tblx"><table class="ct">
+      <thead><tr><th>Radio</th><th>Hardware each</th><th>Renewal after year 1</th><th>3-year cost, 4 radios</th></tr></thead>
+      <tbody>${renewals.map(r => `<tr><td><a href="../${r.path}">${r.name}</a></td><td class="mono">${money(r.cost.hw)}</td><td>${r.cost.renew === 0 ? 'None (lifetime data, per seller)' : money(r.cost.renew) + ' per radio per year'}</td><td class="mono${r === cheapest ? ' w' : ''}">${money(threeYr(r.cost, 4))}</td></tr>`).join('')}</tbody>
+    </table></div>
+    <p class="note">Prices checked ${comp.checked}. Business platforms are different: PeakPTT, for example, charges $24.95 a radio every month. <a href="./poc-radio-subscription-costs.html">Full subscription cost guide</a>.</p>
+  </section>
+
+  <section class="block">
+    <h2>Types of PoC radio</h2>
+    <ul>
+      <li><strong>Consumer PoC radios</strong> (Radtel P8, Herda HP1, CARRBORG X13): sold on Amazon or direct, SIM included, groups set up in an app or on the radio.</li>
+      <li><strong>Dual-mode radios</strong> (TIDRADIO TD-M2 Pro, ChoYong WT2): PoC plus a license-free FRS or analog UHF mode that still works with no signal.</li>
+      <li><strong>Android PoC radios</strong> (such as the Inrico T320): run apps like Zello on a radio-style handset.</li>
+      <li><strong>Business and fleet radios</strong> (Hytera, Motorola WAVE PTX, PeakPTT): GPS tracking, dispatch consoles and per-user monthly plans.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>Pros and cons</h2>
+    <div class="facts">
+      <div><b>Pros</b><p>No range limit within coverage · no license · cheap yearly renewal · works through buildings and terrain that block regular radios · simple for kids and non-technical users</p></div>
+      <div><b>Cons</b><p>Needs cell or WiFi signal · 1–2 second delay · yearly renewal on most models · depends on the maker keeping its servers running · not a replacement for emergency radio when networks fail</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Which PoC radio should you get?</h2>
+    <p>We only score radios we have used by hand. The highest rated so far is the <a href="../${topPick.path}">${topPick.name}</a> (${topPick.score.toFixed(1)}/5); the cheapest to own is the <a href="../${cheapest.path}">${cheapest.name}</a>. See all ${bench.tested.length} in <a href="./best-poc-radios.html">Best PoC radios of 2026</a>, or match one to your job: <a href="./best-poc-radio-for-families.html">families</a>, <a href="./best-poc-radio-for-construction.html">construction</a>, <a href="./best-poc-radio-for-delivery-drivers.html">delivery</a>, <a href="./best-poc-radio-for-security.html">security</a>, <a href="./best-poc-radio-for-events.html">events</a>.</p>
+    <p>Already have one? <a href="./poc-radio-setup-guide.html">How to set up and program a PoC radio</a>.</p>
+  </section>
+`}));
+
   // 5. Comparison hub
   const hub = [
+    ['Start here', 'What is a PoC radio?', 'How push-to-talk over cellular works, costs and limits.', './what-is-a-poc-radio.html'],
     ['Ranked', 'Best PoC radios of 2026', 'Every bench-tested radio, ranked.', './best-poc-radios.html'],
     ['Head to head', 'Radtel P8 vs TIDRADIO TD-M2 Pro', 'Better audio or a no-signal backup?', './radtel-p8-vs-tidradio-td-m2-pro.html'],
     ['Head to head', 'ChoYong WT2 vs TIDRADIO TD-M2 Pro', 'Two dual-mode radios, side by side.', './choyong-wt2-vs-tidradio-td-m2-pro.html'],

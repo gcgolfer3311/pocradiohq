@@ -170,6 +170,7 @@ ${bench.radar.map(r => `- [${r.name}](${SITE}/${r.path}): ${r.note}`).join('\n')
 ## Buying guides
 - [PoC radio deals: current prices on bench-tested radios](${SITE}/deals.html)
 - [Gift guide: walkie talkies that work anywhere](${SITE}/guides/walkie-talkie-gift-guide.html)
+- [What is a PoC radio? Push-to-talk over cellular explained](${SITE}/guides/what-is-a-poc-radio.html)
 - [Best PoC radios of 2026, ranked from bench-tested radios](${SITE}/guides/best-poc-radios.html)
 - [Rapid Radios alternatives](${SITE}/guides/rapid-radios-alternatives.html)
 - [PeakPTT alternatives with no monthly fee](${SITE}/guides/peakptt-alternatives.html)
@@ -237,6 +238,12 @@ function brandify(html, { prefix, bench, kind, rel }) {
     } else if (kind === 'review') {
       html = html.replace(heroEnd, `$1\n    <div class="spec-note"><strong>Spec-based overview · not yet bench tested</strong>This page is built from manufacturer specs and published information. We haven't tested this radio ourselves yet, so it carries no score. <a href="${prefix}how-we-test.html">How we test</a> · <a href="${prefix}index.html#bench">Radios we have tested</a></div>`);
     }
+  }
+  if (kind === 'review' || kind === 'ht') {
+    // internal links: every review page points to the other bench-tested radios
+    const others = bench.tested.filter(r => r.path !== rel);
+    const more = `<section class="more-reviews" aria-label="More hands-on reviews"><div class="more-in"><div class="more-h">More hands-on PoC radio reviews</div><div class="more-grid">${others.map(r => `<a href="${prefix}${r.path}"><b>${esc(r.name)}</b><span>${r.score.toFixed(1)}/5 · ${esc(r.badge)}</span></a>`).join('')}</div><div class="more-foot"><a href="${prefix}guides/best-poc-radios.html">Best PoC radios of 2026, ranked</a> · <a href="${prefix}guides/what-is-a-poc-radio.html">What is a PoC radio?</a> · <a href="${prefix}guides/poc-radio-comparisons.html">All comparisons</a></div></div></section>`;
+    foot = /<footer\b/.test(foot) ? foot.replace(/<footer\b/, m => more + '\n' + m) : more + '\n' + foot;
   }
   if (/<footer\b[\s\S]*?<\/footer>/.test(html)) html = html.replace(/<footer\b[\s\S]*?<\/footer>/, () => foot);
   else html = html.replace('</body>', () => `${foot}\n</body>`);

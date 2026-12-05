@@ -72,8 +72,17 @@ function boostPage(html, rel, { SITE, bench, dates, videos }) {
 
   const headAdd = meta.concat(add);
   if (headAdd.length) html = html.replace('</head>', () => headAdd.join('\n') + '\n</head>');
-  return html;
+  return cleanUrls(html);
 }
+
+// Netlify serves every page with and without ".html" and its Pretty URLs feature rewrites internal links to the
+// extensionless form. Make every absolute self-URL (canonical, og:url, JSON-LD, sitemap, llms.txt) match that form,
+// so search engines see one URL per page.
+const cleanUrls = text => text.replace(/https:\/\/pocradiohq\.com\/([A-Za-z0-9_\-\/]*?)\.html\b/g, (m, p) => {
+  if (p === 'index') return 'https://pocradiohq.com/';
+  if (p.endsWith('/index')) return `https://pocradiohq.com/${p.slice(0, -5)}`;
+  return `https://pocradiohq.com/${p}`;
+});
 
 function boostDist(distDir, ctx) {
   const dates = JSON.parse(fs.readFileSync(path.join(__dirname, 'data/page-dates.json'), 'utf8')).pages;
@@ -92,7 +101,20 @@ function boostDist(distDir, ctx) {
     }
   })(distDir);
   for (const rel of Object.keys(videos)) if (!fs.existsSync(path.join(distDir, rel))) throw new Error(`data/videos.json: ${rel} not built`);
+  // sitemap: clean URLs + <lastmod> from data/page-dates.json (hand-written pages) or today (generated pages)
+  const smPath = path.join(distDir, 'sitemap.xml');
+  if (fs.existsSync(smPath)) {
+    const sm = fs.readFileSync(smPath, 'utf8').replace(/<url><loc>([^<]+)<\/loc>/g, (m, loc) => {
+      const rel = loc.replace(/^https:\/\/pocradiohq\.com\//, '') || 'index.html';
+      const key = rel.endsWith('/') ? rel + 'index.html' : rel;
+      const d = dates[key];
+      return `<url><loc>${cleanUrls(loc)}</loc>${d ? `<lastmod>${d.modified}</lastmod>` : ''}`;
+    });
+    fs.writeFileSync(smPath, sm);
+  }
+  const llms = path.join(distDir, 'llms.txt');
+  if (fs.existsSync(llms)) fs.writeFileSync(llms, cleanUrls(fs.readFileSync(llms, 'utf8')));
   return n;
 }
 
-module.exports = { boostDist };
+module.exports = { boostDist, cleanUrls };
