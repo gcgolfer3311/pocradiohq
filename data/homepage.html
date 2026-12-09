@@ -26,186 +26,237 @@
 {"@type":"Question","name":"Will a PoC radio work in a grid-down emergency?","acceptedAnswer":{"@type":"Answer","text":"Only while cell towers and their backup power stay up. For real off-grid backup, carry a GMRS or ham radio as well, or choose a dual-mode radio such as the TIDRADIO TD-M2 Pro, which adds license-free FRS for short-range talk with no network."}}
 ]}</script>
 <style>
-  section{padding:84px 0;position:relative;}
+  main section{padding:88px 0;position:relative;}
   .wrapx{max-width:1180px;margin:0 auto;padding:0 20px;}
-  .sec-head{max-width:720px;margin-bottom:38px;}
-  .kicker{display:inline-flex;align-items:center;gap:10px;font:600 .72rem/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;}
-  .kicker::before{content:"";width:22px;height:2px;background:var(--accent);}
-  .sec-head h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800;letter-spacing:-.035em;margin-bottom:14px;}
-  .sec-head p{font-size:1.04rem;}
-  .alt{background:var(--bg2);border-top:1px solid #1a1e25;border-bottom:1px solid #1a1e25;}
-  .mono{font-family:var(--mono);}
+  .sec-head{max-width:700px;margin-bottom:36px;}
+  .sec-head h2{font-size:clamp(1.85rem,3.4vw,2.6rem);font-stretch:118%;letter-spacing:-.025em;margin-bottom:12px;}
+  .sec-head p{font-size:1.05rem;}
+  .sec-split{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;max-width:none;}
+  .sec-split > div{max-width:680px;}
+  .alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
   .dim{color:var(--m2);}
+  .btn-ink{background:var(--text);border-color:var(--text);color:#fff;}
+  .btn-ink:hover{background:#0B141C;border-color:#0B141C;}
   /* hero */
-  .hero{padding:70px 0 80px;overflow:hidden;background:radial-gradient(900px 460px at 85% 20%,rgba(240,185,85,.10),transparent 60%),var(--bg);}
-  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;}
-  .hero h1{font-size:clamp(2.6rem,6.4vw,4.9rem);line-height:.98;letter-spacing:-.05em;margin-bottom:24px;}
-  .hero h1 span{color:var(--accent);display:block;}
-  .hero .lead{font-size:1.12rem;color:var(--sub);max-width:56ch;margin-bottom:28px;}
-  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px;}
-  .hero-facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;border-top:1px solid var(--line);padding-top:20px;}
-  .hero-facts div{padding:0 24px;border-left:1px solid var(--line);}
+  main .hero{padding:64px 0 72px;background:var(--bg);border-bottom:1px solid var(--line);}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center;}
+  .byline{display:flex;align-items:center;gap:10px;font:600 .92rem/1.3 var(--sans);color:var(--sub);margin-bottom:22px;}
+  .byline .hq-sbars{height:16px;}.byline .hq-sbars i{width:4px;}
+  .byline .hq-sbars i:nth-child(1){height:6px}.byline .hq-sbars i:nth-child(2){height:11px}.byline .hq-sbars i:nth-child(3){height:16px}
+  .hero h1{font-size:clamp(2.5rem,5.4vw,4.3rem);font-stretch:125%;font-weight:800;line-height:.98;letter-spacing:-.035em;margin-bottom:22px;max-width:14ch;}
+  .hero .lead{font-size:1.15rem;line-height:1.55;color:var(--sub);max-width:52ch;margin-bottom:28px;}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px;}
+  .hero-ctas .btn{padding:15px 24px;font-size:1rem;}
+  .hero-facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0;}
+  .hero-facts div{padding:0 26px;border-left:1px solid var(--line2);}
   .hero-facts div:first-child{padding-left:0;border-left:none;}
-  .hero-facts b{display:block;font:800 1.7rem/1 var(--disp);color:var(--text);margin-bottom:6px;}
-  .hero-facts span{font:500 .7rem/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--m2);}
-  .lcd-device{position:relative;max-width:420px;margin-left:auto;}
-  .lcd-device > img{display:block;width:78%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:1px solid var(--line2);filter:saturate(.9);}
-  .lcd{position:absolute;right:0;bottom:-26px;width:72%;background:#16130a;border:2px solid #3b3220;border-radius:8px;padding:16px 16px 14px;font-family:var(--mono);color:var(--lcd);box-shadow:0 20px 50px rgba(0,0,0,.6),inset 0 0 30px rgba(246,200,95,.06);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);}
-  .lcd-top{display:flex;justify-content:space-between;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:10px;}
-  .lcd-live{color:#ff6a5a;}
-  .lcd-model{font:700 1.15rem/1.1 var(--mono);letter-spacing:.06em;margin-bottom:10px;text-shadow:0 0 10px rgba(246,200,95,.35);}
-  .lcd-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.7rem;letter-spacing:.08em;padding:6px 0;border-top:1px dashed rgba(246,200,95,.18);}
+  .hero-facts b{display:block;font:800 1.75rem/1 var(--disp);font-stretch:118%;color:var(--text);margin-bottom:6px;}
+  .hero-facts span{font:500 .86rem/1.3 var(--sans);color:var(--m2);}
+  /* top-pick card with LCD readout */
+  .tp{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 4px rgba(22,33,43,.04),0 28px 60px -28px rgba(22,33,43,.35);overflow:hidden;max-width:500px;margin-left:auto;}
+  .tp-top{display:grid;grid-template-columns:170px 1fr;gap:22px;padding:22px 22px 18px;align-items:center;}
+  .tp-img{display:block;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:var(--bg2);}
+  .tp-img img{width:100%;height:100%;object-fit:cover;display:block;}
+  .tp-flag{display:inline-block;background:#E3F2EF;color:#075652;font:700 .8rem/1 var(--sans);padding:6px 10px;border-radius:999px;margin-bottom:10px;}
+  .tp h2{font-size:1.6rem;font-stretch:112%;margin-bottom:8px;}
+  .tp h2 a{color:var(--text);text-decoration:none;}
+  .tp-why{font-size:.94rem;line-height:1.5;margin:10px 0 0;}
+  .lcd{margin:0 22px;background:var(--lcd-bg);border-radius:10px;padding:14px 16px 12px;color:var(--lcd);box-shadow:inset 0 0 0 1px rgba(201,242,74,.14),inset 0 10px 30px rgba(0,0,0,.35);background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);font-family:var(--sans);font-stretch:80%;}
+  .lcd-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font:600 .82rem/1.2 var(--sans);font-stretch:80%;padding:7px 0;border-top:1px dashed rgba(201,242,74,.2);}
+  .lcd-row:first-child{border-top:none;padding-top:2px;}
   .lcd-row span{opacity:.7;}
-  .lcd-row b{font-weight:600;text-align:right;}
-  .lcd .sig-num{color:var(--lcd);}
-  .lcd .sig-bars i.f{background:var(--lcd);}
-  .lcd-link{display:block;margin-top:10px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--lcd);}
+  .lcd-row b{font-weight:700;text-align:right;text-shadow:0 0 8px rgba(201,242,74,.35);}
+  .tp-buy{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 22px 22px;}
+  .tp-price b{display:block;font:800 1.5rem/1 var(--disp);font-stretch:108%;color:var(--text);}
+  .tp-price span{font:500 .82rem/1.4 var(--sans);color:var(--m2);}
+  .tp-buy .btn{padding:15px 22px;font-size:1rem;}
+  .tp-more{display:block;text-align:center;padding:13px;border-top:1px solid var(--line);font:600 .92rem/1 var(--sans);text-decoration:none;}
   /* bench table */
-  .bench-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card);}
-  .bench{width:100%;min-width:860px;font-size:.9rem;}
-  .bench th{font:600 .66rem/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--m2);text-align:left;padding:14px 16px;border-bottom:1px solid var(--line2);background:var(--panel);white-space:nowrap;}
-  .bench td{padding:12px 16px;border-bottom:1px solid var(--line);color:var(--sub);vertical-align:middle;}
+  .bench-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);}
+  .bench{width:100%;min-width:900px;font-size:.95rem;}
+  .bench th{font:700 .86rem/1.2 var(--sans);color:var(--sub);text-align:left;padding:14px 16px;border-bottom:1px solid var(--line2);background:var(--card2);white-space:nowrap;}
+  .bench td{padding:14px 16px;border-bottom:1px solid var(--line);color:var(--sub);vertical-align:middle;}
   .bench tr:last-child td{border-bottom:none;}
-  .bench tr:hover td{background:rgba(240,185,85,.035);}
-  .bench td.mono{font-size:.8rem;color:var(--text);white-space:nowrap;}
-  .bt-radio a{display:flex;align-items:center;gap:12px;font:700 .95rem/1.2 var(--disp);color:var(--text);white-space:nowrap;}
-  .bt-radio img{width:36px;height:48px;object-fit:cover;border-radius:4px;border:1px solid var(--line2);}
-  .bench-note{font:500 .74rem/1.6 var(--mono);color:var(--m2);margin-top:14px;}
+  .bench tr:hover td{background:#F7FAF9;}
+  .bench td.mono{font-weight:600;color:var(--text);white-space:nowrap;}
+  .bt-radio a{display:flex;align-items:center;gap:12px;font:700 1rem/1.2 var(--disp);color:var(--text);white-space:nowrap;text-decoration:none;}
+  .bt-radio a:hover{color:var(--accent);}
+  .bt-radio img{width:38px;height:50px;object-fit:cover;border-radius:6px;background:var(--bg2);}
+  .bt-buy a{white-space:nowrap;font-weight:700;color:var(--go);text-decoration:none;}
+  .bt-buy a:hover{text-decoration:underline;}
+  .bench-note{font:500 .88rem/1.6 var(--sans);color:var(--m2);margin-top:14px;}
   /* picks */
   .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
-  .pick{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s;}
-  .pick:hover{border-color:var(--accent);transform:translateY(-2px);}
-  .pick-img{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:var(--panel);}
+  .pick{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;}
+  .pick:first-child{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);}
+  .pick-img{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:var(--bg2);}
   .pick-img img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;}
-  .pick-stamp{position:absolute;left:12px;top:12px;background:rgba(10,11,14,.85);border:1px dashed var(--accent);color:var(--accent);font:600 .62rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:6px 8px;border-radius:3px;}
-  .pick-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1;}
-  .pick-badge{font:600 .66rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
-  .pick h3{font-size:1.3rem;margin-bottom:4px;}
-  .pick h3 a{color:var(--text);}
-  .pick-cat{font:500 .7rem/1.4 var(--mono);color:var(--m2);letter-spacing:.04em;margin-bottom:12px;}
-  .pick p{font-size:.92rem;margin:12px 0 16px;}
-  .pick-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);}
-  .pick-foot .price{font-size:.95rem;}
-  .pick-foot .btn{padding:10px 14px;font-size:.7rem;}
-  .pick-more{font:600 .72rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-top:14px;}
-  .radar{margin-top:46px;border:1px dashed var(--line2);border-radius:10px;padding:24px;}
-  .radar h3{font:600 .76rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--m2);margin-bottom:6px;}
-  .radar > p{font-size:.9rem;margin-bottom:18px;}
-  .radar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
-  .radar-item{display:flex;gap:12px;align-items:center;padding:10px;border-radius:6px;background:var(--card);border:1px solid var(--line);color:var(--sub);}
-  .radar-item:hover{border-color:var(--m2);text-decoration:none;}
-  .radar-item img{width:42px;height:56px;object-fit:cover;border-radius:4px;filter:grayscale(.6);flex-shrink:0;}
-  .radar-item strong{display:block;font:700 .9rem/1.2 var(--disp);color:var(--text);margin-bottom:3px;}
-  .radar-item small{display:block;font-size:.76rem;line-height:1.4;}
+  .pick-stamp{position:absolute;left:12px;top:12px;background:#fff;color:#075652;font:700 .78rem/1 var(--sans);padding:7px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(22,33,43,.15);}
+  .pick-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1;}
+  .pick-badge{font:700 .88rem/1.3 var(--sans);color:var(--accent);margin-bottom:6px;}
+  .pick h3{font-size:1.4rem;font-stretch:112%;margin-bottom:4px;}
+  .pick h3 a{color:var(--text);text-decoration:none;}
+  .pick-cat{font:500 .86rem/1.4 var(--sans);color:var(--m2);margin-bottom:12px;}
+  .pick p{font-size:.95rem;margin:12px 0 18px;}
+  .pick-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line);}
+  .pick-foot .price{font-size:1.15rem;}
+  .pick-foot .btn{padding:12px 18px;}
+  .pick-more{font:600 .92rem/1 var(--sans);margin-top:14px;display:inline-block;}
+  .radar{margin-top:48px;border-top:1px solid var(--line2);padding-top:28px;}
+  .radar h3{font-size:1.2rem;margin-bottom:6px;}
+  .radar > p{font-size:.95rem;margin-bottom:18px;max-width:72ch;}
+  .radar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .radar-item{display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--sub);text-decoration:none;}
+  .radar-item:hover{border-color:var(--line2);}
+  .radar-item img{width:42px;height:56px;object-fit:cover;border-radius:6px;filter:grayscale(.5);flex-shrink:0;}
+  .radar-item strong{display:block;font:700 .95rem/1.2 var(--disp);color:var(--text);margin-bottom:3px;}
+  .radar-item small{display:block;font-size:.8rem;line-height:1.4;}
   /* picker */
-  .picker{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:32px;max-width:760px;}
-  .p-q{font:700 1.2rem/1.3 var(--disp);margin-bottom:16px;color:var(--text);}
-  .p-n{font:600 .7rem/1 var(--mono);letter-spacing:.14em;color:var(--accent);margin-bottom:10px;display:block;text-transform:uppercase;}
+  .picker{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:32px;max-width:760px;}
+  .p-q{font:800 1.35rem/1.3 var(--disp);font-stretch:110%;margin-bottom:16px;color:var(--text);}
+  .p-n{font:600 .9rem/1 var(--sans);color:var(--m2);margin-bottom:10px;display:block;}
   .p-opts{display:grid;gap:10px;}
-  .p-opt{text-align:left;background:var(--bg2);border:1px solid var(--line2);color:var(--text);padding:14px 16px;border-radius:6px;font:500 .95rem/1.3 var(--serif);cursor:pointer;transition:border-color .15s,background .15s;}
+  .p-opt{text-align:left;background:var(--card);border:1px solid var(--line2);color:var(--text);padding:16px 18px;border-radius:10px;font:600 1rem/1.3 var(--sans);cursor:pointer;transition:border-color .15s,background .15s;}
   .p-opt:hover{border-color:var(--accent);}
-  .p-opt.selected{border-color:var(--accent);background:rgba(240,185,85,.1);}
-  .p-dots{display:flex;gap:8px;margin-top:20px;}
-  .p-dots i{width:28px;height:4px;border-radius:2px;background:var(--line2);}
+  .p-opt.selected{border-color:var(--accent);background:#E8F4F2;}
+  .p-dots{display:flex;gap:8px;margin-top:22px;}
+  .p-dots i{width:32px;height:5px;border-radius:3px;background:var(--line2);}
   .p-dots i.on{background:var(--accent);}
-  .p-tag{display:inline-block;font:600 .64rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:6px 8px;border-radius:3px;margin-bottom:12px;}
-  .p-tag.t{border:1px dashed var(--accent);color:var(--accent);}
-  .p-tag.s{border:1px solid var(--m2);color:var(--m2);}
-  .p-reset{background:none;border:none;color:var(--m2);font:600 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;margin-left:14px;}
+  .p-tag{display:inline-block;font:700 .8rem/1 var(--sans);padding:7px 10px;border-radius:999px;margin-bottom:12px;}
+  .p-tag.t{background:#E3F2EF;color:#075652;}
+  .p-tag.s{background:var(--bg2);color:var(--sub);}
+  .p-reset{background:none;border:none;color:var(--sub);font:600 .92rem/1 var(--sans);cursor:pointer;margin-left:16px;text-decoration:underline;text-underline-offset:3px;}
   /* method */
-  .method{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start;}
-  .checks{list-style:none;counter-reset:c;display:grid;gap:2px;}
-  .checks li{counter-increment:c;display:grid;grid-template-columns:44px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);}
-  .checks li::before{content:counter(c,decimal-leading-zero);font:700 .9rem/1.5 var(--mono);color:var(--accent);}
-  .checks b{display:block;font:700 1rem/1.3 var(--disp);color:var(--text);margin-bottom:3px;}
-  .checks span{font-size:.92rem;color:var(--sub);}
+  .method{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start;}
+  .checks{list-style:none;display:grid;}
+  .checks li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:15px 0;border-bottom:1px solid var(--line);}
+  .checks li::before{content:"";width:20px;height:20px;margin-top:2px;border-radius:50%;background:#E3F2EF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%230B6E69' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat;}
+  .checks b{display:block;font:700 1.05rem/1.3 var(--disp);color:var(--text);margin-bottom:3px;}
+  .checks span{font-size:.95rem;color:var(--sub);}
   .method .author-card{margin:0;}
   /* basics + compare */
-  .basics{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:40px;}
-  .basics div{padding:24px;border-right:1px solid var(--line);background:var(--card);}
-  .basics div:last-child{border-right:none;}
-  .basics em{font:600 .7rem/1 var(--mono);font-style:normal;letter-spacing:.14em;color:var(--accent);display:block;margin-bottom:12px;}
-  .basics h3{font-size:1.15rem;margin-bottom:8px;}
-  .basics p{font-size:.92rem;margin:0;}
-  .cmp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;}
-  .cmp{width:100%;min-width:720px;font-size:.9rem;}
-  .cmp th{font:600 .68rem/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--m2);text-align:left;padding:14px 16px;background:var(--panel);border-bottom:1px solid var(--line2);}
+  .basics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:36px;}
+  .basics div{padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--bg);}
+  .basics div:last-child{border-color:#F3C9B3;background:#FFF6F1;}
+  .basics h3{font-size:1.2rem;margin-bottom:8px;}
+  .basics p{font-size:.95rem;margin:0;}
+  .cmp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--card);}
+  .cmp{width:100%;min-width:720px;font-size:.95rem;}
+  .cmp th{font:700 .88rem/1.2 var(--sans);color:var(--sub);text-align:left;padding:14px 16px;background:var(--card2);border-bottom:1px solid var(--line2);}
   .cmp th.us{color:var(--accent);}
-  .cmp td{padding:12px 16px;border-bottom:1px solid var(--line);color:var(--sub);}
-  .cmp td:first-child{font:600 .76rem/1.4 var(--mono);color:var(--text);letter-spacing:.03em;}
-  .cmp td.us{background:rgba(240,185,85,.05);color:var(--text);}
+  .cmp td{padding:13px 16px;border-bottom:1px solid var(--line);color:var(--sub);}
+  .cmp td:first-child{font-weight:700;color:var(--text);}
+  .cmp td.us{background:#EEF7F5;color:var(--text);font-weight:500;}
   .cmp tr:last-child td{border-bottom:none;}
   /* cost */
-  .calc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:30px;max-width:900px;}
+  .calc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px;max-width:920px;box-shadow:var(--shadow);}
   .calc-in{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:22px;}
-  label{display:block;font:600 .68rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--m2);margin-bottom:8px;}
-  input,select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line2);color:var(--text);padding:12px 14px;border-radius:6px;font:400 .95rem/1.3 var(--serif);}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);}
-  .calc-out{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
-  .calc-out div{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px;}
-  .calc-out span{display:block;font:600 .62rem/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--m2);margin-bottom:8px;}
-  .calc-out b{font:700 1.4rem/1 var(--mono);color:var(--lcd);}
-  .calc-note{font:500 .74rem/1.6 var(--mono);color:var(--m2);margin-top:16px;}
+  label{display:block;font:600 .9rem/1.2 var(--sans);color:var(--text);margin-bottom:8px;}
+  input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line2);color:var(--text);padding:13px 14px;border-radius:8px;font:400 1rem/1.3 var(--sans);}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(11,110,105,.18);}
+  .calc-out{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+  .calc-out div{background:var(--lcd-bg);border-radius:10px;padding:16px;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);}
+  .calc-out span{display:block;font:500 .82rem/1.2 var(--sans);color:#A9BC8A;margin-bottom:8px;}
+  .calc-out b{font:800 1.55rem/1 var(--sans);font-stretch:90%;color:var(--lcd);}
+  .calc-note{font:500 .9rem/1.6 var(--sans);color:var(--m2);margin-top:16px;}
   /* network */
   .net-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
-  .net-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;gap:18px;}
-  .net-card img{width:96px;height:128px;object-fit:cover;border-radius:6px;border:1px solid var(--line2);flex-shrink:0;}
-  .net-card h3{font-size:1.2rem;margin:6px 0 6px;}
-  .net-card p{font-size:.9rem;}
+  .net-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;gap:18px;}
+  .net-card img{width:96px;height:128px;object-fit:cover;border-radius:8px;flex-shrink:0;}
+  .net-card h3{font-size:1.25rem;margin:4px 0 6px;}
+  .net-card h3 a{color:var(--text);}
+  .net-card p{font-size:.95rem;}
+  .net-tag{font:700 .86rem/1.3 var(--sans);color:var(--accent);}
   .net-list{list-style:none;display:grid;gap:10px;}
-  .net-list a{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);font:700 1rem/1.2 var(--disp);}
-  .net-list a small{font:500 .7rem/1.3 var(--mono);color:var(--m2);letter-spacing:.04em;text-align:right;}
-  .net-list a:hover{border-color:var(--net);text-decoration:none;}
+  .net-list a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font:700 1.05rem/1.2 var(--disp);text-decoration:none;}
+  .net-list a small{font:500 .86rem/1.35 var(--sans);color:var(--m2);text-align:right;}
+  .net-list a:hover{border-color:var(--line2);}
   /* guides */
   .guides{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
-  .guide{display:block;padding:20px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--sub);}
-  .guide:hover{border-color:var(--accent);text-decoration:none;}
-  .guide em{font:600 .64rem/1 var(--mono);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--m2);}
-  .guide strong{display:block;font:700 1.05rem/1.3 var(--disp);color:var(--text);margin:8px 0 6px;}
-  .guide span{font-size:.88rem;}
+  .guide{display:block;padding:20px 22px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--sub);text-decoration:none;}
+  a.guide:hover{border-color:var(--accent);}
+  .guide em{font:700 .84rem/1 var(--sans);font-style:normal;color:var(--accent);}
+  .guide strong{display:block;font:700 1.1rem/1.3 var(--disp);color:var(--text);margin:8px 0 6px;}
+  .guide span{font-size:.92rem;}
+  .guide.feature{grid-column:span 2;background:var(--panel);border-color:var(--panel);}
+  .guide.feature strong{color:#fff;font-size:1.3rem;font-stretch:112%;}
+  .guide.feature span{color:#C7D2DB;}
+  .guide.feature em{color:var(--lcd);}
   /* faq */
   .faq{max-width:820px;}
   .faq details{border-bottom:1px solid var(--line);}
-  .faq summary{cursor:pointer;list-style:none;padding:20px 0;font:700 1.12rem/1.35 var(--disp);color:var(--text);display:flex;justify-content:space-between;gap:20px;}
+  .faq summary{cursor:pointer;list-style:none;padding:20px 0;font:700 1.15rem/1.35 var(--disp);color:var(--text);display:flex;justify-content:space-between;gap:20px;}
   .faq summary::-webkit-details-marker{display:none;}
-  .faq summary::after{content:"+";font:600 1.2rem/1 var(--mono);color:var(--accent);}
-  .faq details[open] summary::after{content:"–";}
+  .faq summary::after{content:"+";font:500 1.5rem/1 var(--sans);color:var(--accent);}
+  .faq details[open] summary::after{content:"\2212";}
   .faq details p{padding-bottom:18px;max-width:70ch;}
   /* forms */
-  .form-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px;display:grid;gap:16px;}
+  .form-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;display:grid;gap:16px;}
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
   .join{display:grid;grid-template-columns:1fr 1fr;gap:22px;}
-  .join h3{font-size:1.3rem;margin-bottom:8px;}
-  .join p{font-size:.92rem;}
-  .fine{font:500 .7rem/1.5 var(--mono);color:var(--m2);margin:0;}
+  .join .form-card{background:var(--bg);}
+  .join h3{font-size:1.35rem;margin-bottom:8px;}
+  .join p{font-size:.95rem;}
+  .fine{font:500 .86rem/1.5 var(--sans);color:var(--m2);margin:0;}
   .hp{position:absolute;left:-9999px;}
+  /* holiday shipping strip */
+  main .holiday{padding:0;background:var(--panel);color:#fff;}
+  .holiday-in{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;padding-top:26px;padding-bottom:26px;}
+  .holiday strong{display:block;font:800 1.4rem/1.2 var(--disp);font-stretch:112%;color:#fff;margin-bottom:6px;}
+  .holiday-sub{display:block;font-size:.95rem;color:#C7D2DB;max-width:62ch;}
+  .ship{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
+  .ship span{display:flex;flex-direction:column;gap:3px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:9px 12px;font:500 .8rem/1.2 var(--sans);color:#AFC0CC;}
+  .ship b{font:800 1.05rem/1 var(--sans);color:var(--lcd);}
+  .holiday-cta{display:flex;gap:10px;flex-wrap:wrap;}
+  .holiday .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35);}
+  .holiday .btn-ghost:hover{border-color:#fff;color:#fff;}
+  .holiday .fine{color:#8EA0AE;margin-top:10px;}
+  .holiday .fine a{color:#C7D2DB;}
+  /* on the bench now */
+  main .onbench{padding:36px 0;border-bottom:1px solid var(--line);background:var(--card);}
+  .onbench-in{display:grid;grid-template-columns:240px 1fr;gap:30px;align-items:center;}
+  .onbench img{width:100%;height:180px;object-fit:cover;object-position:center 40%;border-radius:12px;display:block;}
+  .onbench .live{font:700 .9rem/1 var(--sans);color:var(--bad);display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+  .onbench .live i{width:8px;height:8px;border-radius:50%;background:var(--bad);animation:obpulse 1.4s infinite;}
+  @keyframes obpulse{50%{opacity:.25}}
+  .onbench h2{font-size:1.65rem;font-stretch:112%;margin:0 0 8px;}
+  .onbench p{margin:0 0 16px;max-width:64ch;}
+  .split2{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start;}
+  .split2 .sec-head{margin-bottom:0;position:sticky;top:96px;}
+  .split2 .picker{max-width:none;}
+  .bench td.bt-radio{min-width:190px;}
+  .bt-radio a{white-space:normal;}
+  .bench th:nth-child(3),.bench th:nth-child(4){min-width:180px;}
+  .bench td[data-l="PTT delay"]{white-space:normal;max-width:130px;}
+  .bench td.bt-radio{min-width:170px;}
+  .bench td.bt-buy{white-space:nowrap;}
+  @media(max-width:980px){.split2{grid-template-columns:1fr;gap:28px;}.split2 .sec-head{position:static;}}
   @media(max-width:980px){.picks{grid-template-columns:1fr 1fr;}.radar-grid{grid-template-columns:1fr 1fr;}.method{grid-template-columns:1fr;}.guides{grid-template-columns:1fr 1fr;}}
-  @media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:60px;}.lcd-device{margin:0 auto;}.net-grid,.join{grid-template-columns:1fr;}.basics{grid-template-columns:1fr;}.basics div{border-right:none;border-bottom:1px solid var(--line);}.calc-out{grid-template-columns:1fr 1fr;}}
-  @media(max-width:600px){section{padding:60px 0;}.hero{padding:44px 0 70px;}.picks,.radar-grid,.guides{grid-template-columns:1fr;}.calc-in,.row2{grid-template-columns:1fr;}.picker,.calc,.form-card{padding:20px;}.net-card{flex-direction:column;}.hero-facts div{padding:0 12px;}.hero-facts b{font-size:1.3rem;}.hero-facts span{font-size:.6rem;}}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:44px;}.tp{margin:0;max-width:none;}.net-grid,.join{grid-template-columns:1fr;}.basics{grid-template-columns:1fr;}.calc-out{grid-template-columns:1fr 1fr;}.holiday-in{grid-template-columns:1fr;}}
+  @media(max-width:600px){
+    main section{padding:60px 0;}main .hero{padding:36px 0 52px;}
+    .hero h1{font-size:2.55rem;font-stretch:112%;}
+    .picks,.radar-grid,.guides{grid-template-columns:1fr;}.guide.feature{grid-column:auto;}
+    .calc-in,.row2{grid-template-columns:1fr;}.picker,.calc,.form-card{padding:20px;}
+    .net-card{flex-direction:column;}
+    .hero-facts div{padding:0 14px;}.hero-facts b{font-size:1.3rem;}.hero-facts span{font-size:.76rem;}
+    .tp-top{grid-template-columns:110px 1fr;gap:16px;padding:16px 16px 14px;}.tp h2{font-size:1.3rem;}.tp-why{display:none;}
+    .lcd{margin:0 16px;}.tp-buy{padding:16px;}.tp-buy .btn{padding:14px 16px;}
+    .hero-ctas .btn{flex:1 1 auto;}
+  }
   @media(max-width:720px){
-    .bench-wrap{border:none;background:none;overflow:visible;}
+    .bench-wrap{border:none;background:none;overflow:visible;box-shadow:none;}
     .bench{min-width:0;}
     .bench thead{display:none;}
-    .bench tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px;}
-    .bench td{display:block;padding:4px 0;border:none;font-size:.86rem;}
-    .bench td.bt-radio{grid-column:1/-1;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:4px;}
-    .bench td[data-l]::before{content:attr(data-l);display:block;font:600 .6rem/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--m2);margin-bottom:2px;}
+    .bench tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px;}
+    .bench td{display:block;padding:4px 0;border:none;font-size:.92rem;}
+    .bench td.bt-radio{grid-column:1/-1;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:4px;}
+    .bench td[data-l]::before{content:attr(data-l);display:block;font:600 .78rem/1.4 var(--sans);color:var(--m2);margin-bottom:2px;}
     .bench td[data-l="Best at"],.bench td[data-l="Watch out"]{grid-column:1/-1;}
+    .bench td.bt-buy{grid-column:1/-1;}
+    .bench td.bt-buy a{display:block;text-align:center;background:var(--go);color:#fff;padding:12px;border-radius:8px;}
     .bench tr:hover td{background:none;}
   }
-  .holiday{padding:0;background:linear-gradient(90deg,rgba(240,185,85,.14),rgba(240,185,85,.04));border-top:1px solid rgba(240,185,85,.35);border-bottom:1px solid rgba(240,185,85,.35);}
-  .holiday-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap;}
-  .holiday strong{display:block;font:800 1.35rem/1.2 var(--disp);color:var(--text);margin-bottom:4px;}
-  .holiday-sub{display:block;font-size:.92rem;color:var(--sub);}
-  .holiday-cta{display:flex;gap:10px;flex-wrap:wrap;}
-  .onbench{padding:34px 0;border-bottom:1px solid var(--line);}
-  .onbench-in{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center;}
-  .onbench img{width:100%;height:180px;object-fit:cover;object-position:center 40%;border-radius:10px;border:1px solid var(--line2);display:block;}
-  .onbench .live{font:600 .66rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:8px;margin-bottom:10px;}
-  .onbench .live i{width:8px;height:8px;border-radius:50%;background:#ff5a4a;animation:obpulse 1.4s infinite;}
-  @keyframes obpulse{50%{opacity:.25}}
-  .onbench h2{font-size:1.6rem;margin:0 0 8px;}
-  .onbench p{margin:0 0 14px;max-width:62ch;}
   @media(max-width:700px){.onbench-in{grid-template-columns:1fr;}.onbench img{height:200px;}}
 </style>
 <!-- Google tag (gtag.js) -->
@@ -224,12 +275,12 @@
 <section class="hero">
   <div class="wrapx hero-grid">
     <div>
-      <div class="kicker">Independent · Hands-on · No license needed</div>
-      <h1>PoC radios, <span>tested by hand.</span></h1>
-      <p class="lead">Push-to-Talk over Cellular radios work like walkie-talkies with nationwide range and no FCC license. POC Radio HQ is run by a licensed ham who puts each radio on the bench, talks on it over a live network, and publishes the good and the bad. Radios we haven't tested are labelled, and never scored.</p>
+      <div class="byline"><span class="hq-sbars" aria-hidden="true"><i></i><i></i><i></i></span>Independent reviews by Michael Smith, KM7FMJ</div>
+      <h1>Nationwide walkie talkies, tested by hand.</h1>
+      <p class="lead">PoC radios talk over the 4G cell network, so they reach across town or across the country with no FCC license. We buy or borrow each one, use it on a live network, time the delay and publish the cons. Radios we haven't used never get a score.</p>
       <div class="hero-ctas">
-        <a href="#bench" class="btn">See the bench</a>
-        <a href="#picker" class="btn btn-ghost">Find my radio</a>
+        <a href="#bench" class="btn btn-ink">Compare tested radios</a>
+        <a href="#picker" class="btn btn-ghost">Help me choose</a>
       </div>
       <div class="hero-facts">
         <div><b><!--HQ:COUNT--></b><span>Radios bench tested</span></div>
@@ -241,22 +292,26 @@
   </div>
 </section>
 
-
-<section class="holiday" aria-label="Holiday deals">
+<section class="holiday" aria-label="Holiday shipping">
   <div class="wrapx holiday-in">
-    <div><span class="kicker" style="margin:0 0 6px;">Black Friday · Cyber Monday</span><strong>Shopping for a radio this week?</strong><span class="holiday-sub">Prices checked by hand on every bench-tested radio, plus who each one is the right gift for.</span></div>
-    <div class="holiday-cta"><a class="btn" href="./deals.html">See the deals</a><a class="btn btn-ghost" href="./guides/walkie-talkie-gift-guide.html">Gift guide</a></div>
+    <div>
+      <strong>Giving a radio for Christmas? Order this week.</strong>
+      <span class="holiday-sub">Most radios here ship from Amazon or the maker. Check the delivery date at checkout. If you're mailing one on yourself, these are USPS's recommended send-by dates for the lower 48:</span>
+      <div class="ship"><span>Ground Advantage<b>Dec 17</b></span><span>Priority Mail<b>Dec 18</b></span><span>Priority Express<b>Dec 19</b></span></div>
+      <p class="fine">Source: <a href="https://about.usps.com/newsroom/national-releases/2026/0922-usps-recommends-2026-holiday-mailing-shipping-dates.htm" target="_blank" rel="noopener">USPS 2026 holiday dates</a></p>
+    </div>
+    <div class="holiday-cta"><a class="btn" href="./deals.html">Today's prices</a><a class="btn btn-ghost" href="./guides/walkie-talkie-gift-guide.html">Gift guide</a></div>
   </div>
 </section>
 
 <section class="onbench" aria-label="On the bench now">
   <div class="wrapx onbench-in">
-    <a href="./reviews/alervites-at1-review.html"><img src="./images/card_alervites_at1.jpg" width="896" height="672" alt="Baofeng Alervites PoC-AT1 just arrived for testing" loading="lazy"></a>
+    <a href="./reviews/alervites-at1-review.html"><img src="./images/card_alervites_at1.jpg" width="896" height="672" alt="Baofeng Alervites PoC-AT1 on the test bench" loading="lazy"></a>
     <div>
       <div class="live"><i></i>On the bench now</div>
-      <h2>Just in: Baofeng's Alervites AT1</h2>
-      <p>The best-known name in budget radio, now with a PoC walkie talkie: $125.99 for a pair, data included, renewal promised at no extra cost. We're testing it hands-on now. Full review and video in mid-December.</p>
-      <div class="holiday-cta"><a class="btn" href="./reviews/alervites-at1-review.html">What we're testing</a><a class="btn btn-ghost" href="#community">Get notified</a></div>
+      <h2>Baofeng's Alervites AT1</h2>
+      <p>The best-known name in budget radio, now with a PoC walkie talkie: $125.99 for a pair, data included, renewal promised at no extra cost. We're testing it on a live network now. Full review and video in mid-December.</p>
+      <div class="holiday-cta"><a class="btn btn-ink" href="./reviews/alervites-at1-review.html">What we're testing</a><a class="btn btn-ghost" href="#community">Email me the review</a></div>
     </div>
   </div>
 </section>
@@ -264,19 +319,18 @@
 <section id="bench" class="alt">
   <div class="wrapx">
     <div class="sec-head">
-      <div class="kicker">The Bench</div>
       <h2>Every radio we've actually used, side by side.</h2>
       <p>Scores come only from hands-on use. PTT delay is the gap between pressing the button and the other radio hearing you; we time it on every radio from the Radtel P8 onward and fill in the rest as each one is re-tested.</p>
     </div>
     <div class="bench-wrap">
       <table class="bench">
-        <thead><tr><th>Radio</th><th>Score</th><th>Best at</th><th>Watch out for</th><th>PTT delay</th><th>Price</th></tr></thead>
+        <thead><tr><th>Radio</th><th>Score</th><th>Best at</th><th>Watch out for</th><th>PTT delay</th><th>Price</th><th><span class="dim">Buy</span></th></tr></thead>
         <tbody>
 <!--HQ:ROWS-->
         </tbody>
       </table>
     </div>
-    <p class="bench-note">Prices are typical street prices and change often · <a href="./how-we-test.html">How we test</a></p>
+    <p class="bench-note">Prices are typical street prices and change often. <a href="./how-we-test.html">How we test</a></p>
   </div>
 </section>
 
@@ -284,7 +338,6 @@
   <span id="guide"></span>
   <div class="wrapx">
     <div class="sec-head">
-      <div class="kicker">Tested Picks</div>
       <h2>The radios we'd hand a friend.</h2>
       <p>One pick per job, each one held, charged, set up and talked on before it got a badge.</p>
     </div>
@@ -292,7 +345,7 @@
 <!--HQ:PICKS-->
     </div>
     <div class="radar">
-      <h3>On our radar · not yet bench tested</h3>
+      <h3>On our radar, not tested yet</h3>
       <p>These pages are spec-based overviews of well-known PoC radios and platforms. They carry no score until we've used one. Manufacturers: <a href="#contact">send one in for testing</a>.</p>
       <div class="radar-grid">
 <!--HQ:RADAR-->
@@ -303,9 +356,8 @@
 </section>
 
 <section id="picker" class="alt">
-  <div class="wrapx">
+  <div class="wrapx split2">
     <div class="sec-head">
-      <div class="kicker">Radio Picker</div>
       <h2>Three questions. One radio.</h2>
       <p>We point you to a bench-tested radio wherever we have one, and tell you when a pick is spec-based.</p>
     </div>
@@ -347,7 +399,6 @@
 <section id="method">
   <div class="wrapx">
     <div class="sec-head">
-      <div class="kicker">How We Test</div>
       <h2>Same checklist, every radio.</h2>
       <p>No lab, no sponsored scores: a licensed operator, real cell networks and the same questions for every radio. <a href="./how-we-test.html">Read the full method</a>.</p>
     </div>
@@ -364,7 +415,7 @@
         <div class="author-plate">KM7FMJ<small>LICENSED</small></div>
         <div>
           <h3>Michael Smith</h3>
-          <div class="role">Licensed ham · KM7FMJ · Arizona</div>
+          <div class="role">Licensed ham (KM7FMJ), Arizona</div>
           <p>I run POC Radio HQ and HQ Shortwave Radio. A radio only gets a score here after I've used it myself. Many review units are sent by manufacturers, and every review still lists the cons.</p>
           <div class="author-links"><a href="./how-we-test.html">How I test</a><a href="https://www.youtube.com/@Hqshortwaveradio" target="_blank" rel="noopener">YouTube</a></div>
         </div>
@@ -376,13 +427,12 @@
 <section id="compare" class="alt">
   <div class="wrapx">
     <div class="sec-head">
-      <div class="kicker">The Basics</div>
       <h2>What PoC is, and what it isn't.</h2>
     </div>
     <div class="basics">
-      <div><em>01 · Range</em><h3>Anywhere with signal</h3><p>Your voice travels as data over 4G/LTE, so two radios in different states can talk like they're in the same room.</p></div>
-      <div><em>02 · License</em><h3>None needed</h3><p>No FCC exam, callsign or GMRS fee. Charge it, put in the SIM, press the button.</p></div>
-      <div><em>03 · The catch</em><h3>No signal, no radio</h3><p>Dead zones, deep backcountry and tower outages stop PoC cold. That's why many users carry an RF radio too.</p></div>
+      <div><h3>Anywhere with signal</h3><p>Your voice travels as data over 4G/LTE, so two radios in different states can talk like they're in the same room.</p></div>
+      <div><h3>None needed</h3><p>No FCC exam, callsign or GMRS fee. Charge it, put in the SIM, press the button.</p></div>
+      <div><h3>No signal, no radio</h3><p>Dead zones, deep backcountry and tower outages stop PoC cold. That's why many users carry an RF radio too.</p></div>
     </div>
     <div class="cmp-wrap">
       <table class="cmp">
@@ -403,7 +453,6 @@
 <section id="cost">
   <div class="wrapx">
     <div class="sec-head">
-      <div class="kicker">Cost Calculator</div>
       <h2>What it really costs over three years.</h2>
       <p>The sticker price is only year one. This uses each brand's published SIM renewal, and only includes radios where we've confirmed it.</p>
     </div>
@@ -419,7 +468,7 @@
         <div><span>Per radio / month</span><b id="cPm">—</b></div>
       </div>
       <p class="calc-note" id="calcNote"></p>
-      <p class="calc-note">Not listed: OMIZN M9, ChoYong WT2 and Wouxun KG-WV9, which don't publish renewal pricing. <a href="./guides/poc-radio-subscription-costs.html">Full subscription cost comparison →</a></p>
+      <p class="calc-note">Not listed: OMIZN M9, ChoYong WT2 and Wouxun KG-WV9, which don't publish renewal pricing. <a href="./guides/poc-radio-subscription-costs.html">Full subscription cost comparison</a></p>
     </div>
   </div>
 </section>
@@ -428,7 +477,6 @@
   <span id="ht-radios"></span>
   <div class="wrapx">
     <div class="sec-head">
-      <div class="kicker">HQ Radio Network</div>
       <h2>Licensed radios, shortwave and more.</h2>
       <p>POC Radio HQ is one station on a bigger net. Same reviewer, same honest approach.</p>
     </div>
@@ -436,10 +484,10 @@
       <div class="net-card">
         <img src="./images/card_tidradio_td_h9.webp" width="96" height="128" loading="lazy" alt="TIDRADIO TD-H9 handheld ham radio">
         <div>
-          <div class="pick-badge">HT radio review · Bench tested</div>
+          <div class="net-tag">Ham radio review, bench tested</div>
           <h3><a href="./ht-radios/tidradio-td-h9-review.html">TIDRADIO TD-H9</a></h3>
           <p>A budget tri-band HT with GPS/APRS and Bluetooth programming. Measured output: 7.8W on 2m and 6.9W on 70cm, short of the advertised 10W but strong.</p>
-          <a class="pick-more" href="./ht-radios/tidradio-td-h9-review.html">Read the HT review →</a>
+          <a class="pick-more" href="./ht-radios/tidradio-td-h9-review.html">Read the HT review</a>
         </div>
       </div>
       <ul class="net-list">
@@ -455,12 +503,11 @@
   <span id="hobbyist"></span>
   <div class="wrapx">
     <div class="sec-head">
-      <div class="kicker">Guides</div>
       <h2>Start here.</h2>
     </div>
     <div class="guides">
       <a class="guide" href="./guides/what-is-a-poc-radio.html"><em>Start here</em><strong>What is a PoC radio?</strong><span>How push-to-talk over cellular works, what it costs, range, license and delay.</span></a>
-      <a class="guide" href="./guides/best-poc-radios.html"><em>Ranked</em><strong>Best PoC radios of 2026</strong><span>Every radio we've tested by hand, ranked, with prices and 3-year costs.</span></a>
+      <a class="guide feature" href="./guides/best-poc-radios.html"><em>Ranked</em><strong>Best PoC radios of 2026</strong><span>Every radio we've tested by hand, ranked, with prices and 3-year costs.</span></a>
       <a class="guide" href="./guides/rapid-radios-alternatives.html"><em>Alternatives</em><strong>Rapid Radios alternatives</strong><span>Tested radios for about a third of the price, and cheaper to renew.</span></a>
       <a class="guide" href="./guides/zello-vs-poc-radio.html"><em>Head to head</em><strong>Zello vs a PoC radio</strong><span>Free phone app or a real walkie talkie? Who should use which.</span></a>
       <a class="guide" href="./guides/walkie-talkie-gift-guide.html"><em>Gifts</em><strong>Walkie talkies that work anywhere: gift guide</strong><span>Tested picks for kids, grandparents, road trips, campers and crews.</span></a>
@@ -470,7 +517,7 @@
       <a class="guide" href="./guides/best-poc-apps.html"><em>Apps</em><strong>Best PoC apps compared</strong><span>Zello, Odmaster, Voxer and more: which works with which radio.</span></a>
       <a class="guide" href="./guides/choyong-wt2-vs-tidradio-td-m2-pro.html"><em>Head to head</em><strong>ChoYong WT2 vs TIDRADIO TD-M2 Pro</strong><span>Two bench-tested dual-mode radios, side by side.</span></a>
       <a class="guide" href="./guides/poc-radio-for-hobbyists.html"><em>Hobbyists</em><strong>PoC for hams and radio hobbyists</strong><span>Zello nets, SOTA/POTA coordination and dual-mode setups.</span></a>
-      <div class="guide"><em>Use cases</em><strong>Best PoC radio for your job</strong><span><a href="./guides/best-poc-radio-for-events.html">Events</a> · <a href="./guides/best-poc-radio-for-families.html">Families</a> · <a href="./guides/best-poc-radio-for-construction.html">Construction</a> · <a href="./guides/best-poc-radio-for-delivery-drivers.html">Delivery fleets</a> · <a href="./guides/best-poc-radio-for-security.html">Security</a></span></div>
+      <div class="guide"><em>Use cases</em><strong>Best PoC radio for your job</strong><span><a href="./guides/best-poc-radio-for-events.html">Events</a>, <a href="./guides/best-poc-radio-for-families.html">Families</a>, <a href="./guides/best-poc-radio-for-construction.html">Construction</a>, <a href="./guides/best-poc-radio-for-delivery-drivers.html">Delivery fleets</a>, <a href="./guides/best-poc-radio-for-security.html">Security</a></span></div>
       <a class="guide" href="./blog/"><em>Blog</em><strong>Buying advice and cost breakdowns</strong><span>PoC vs GMRS, first-time buyer mistakes, true cost of ownership.</span></a>
     </div>
   </div>
@@ -478,7 +525,7 @@
 
 <section id="faq" class="alt">
   <div class="wrapx">
-    <div class="sec-head"><div class="kicker">FAQ</div><h2>Common questions.</h2></div>
+    <div class="sec-head"><h2>Common questions.</h2></div>
     <div class="faq">
       <details><summary>What is a PoC radio?</summary><p>A PoC (Push-to-Talk over Cellular) radio is a walkie-talkie that sends your voice as data over the 4G/LTE cell network instead of over licensed radio spectrum. Range is anywhere both radios have cell signal, and no FCC license is required.</p></details>
       <details><summary>Do PoC radios require a license?</summary><p>No. PoC radios use cellular data, not licensed radio spectrum, so there is no FCC license, exam or callsign needed in the United States. Dual-mode radios that also transmit on FRS are license-free too; GMRS or ham transmit features follow their own rules.</p></details>
@@ -490,8 +537,8 @@
 </section>
 
 <section id="quote">
-  <div class="wrapx" style="max-width:820px;">
-    <div class="sec-head"><div class="kicker">For Teams</div><h2>Equipping a crew or fleet?</h2><p>Tell us the team size and the job. We'll point you to the right radio or dispatch platform and the vendor contact.</p></div>
+  <div class="wrapx split2">
+    <div class="sec-head"><h2>Equipping a crew or fleet?</h2><p>Tell us the team size and the job. We'll point you to the right radio or dispatch platform and the vendor contact.</p></div>
     <form class="form-card" id="quoteForm" name="quote-request" method="POST" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="quote-request">
       <p class="hp"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
@@ -502,7 +549,7 @@
         <div><label for="q-size">Team size</label><select id="q-size" name="team_size"><option>1–5</option><option>6–20</option><option>21–50</option><option>50+</option></select></div>
       </div>
       <div><label for="q-msg">What are you trying to solve?</label><textarea id="q-msg" name="message" rows="4" placeholder="e.g. 12 delivery drivers across two counties, need group talk"></textarea></div>
-      <div><button type="submit" class="btn">Request a quote</button></div>
+      <div><button type="submit" class="btn btn-ink">Request a quote</button></div>
     </form>
   </div>
 </section>
@@ -516,14 +563,14 @@
         <div><h3>Own a PoC radio?</h3><p>Tell us how it's holding up. Owner reports shape what we test next.</p></div>
         <div class="row2"><div><label for="g-name">Name</label><input id="g-name" type="text" name="name" required></div><div><label for="g-radio">Radio model</label><input id="g-radio" type="text" name="radio" required placeholder="e.g. Radtel P8"></div></div>
         <div><label for="g-email">Email (not published)</label><input id="g-email" type="email" name="email" required></div>
-        <div><button type="submit" class="btn">Send report</button></div>
+        <div><button type="submit" class="btn btn-ink">Send report</button></div>
       </form>
       <form class="form-card" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="newsletter">
         <p class="hp"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div><h3>New on the bench</h3><p>An email when a new radio is tested or a score changes. Nothing else, unsubscribe anytime.</p></div>
         <div><label for="n-email">Email</label><input id="n-email" type="email" name="email" required placeholder="you@example.com"></div>
-        <div><button type="submit" class="btn">Subscribe</button></div>
+        <div><button type="submit" class="btn btn-ink">Subscribe</button></div>
         <p class="fine">Handled by Netlify Forms. Your email is never sold or shared.</p>
       </form>
     </div>
@@ -531,15 +578,15 @@
 </section>
 
 <section id="contact">
-  <div class="wrapx" style="max-width:820px;">
-    <div class="sec-head"><div class="kicker">Contact</div><h2>Talk to the bench.</h2><p>Questions, corrections, or a radio you'd like tested. Manufacturers: review units are welcome, and the cons get published either way.</p></div>
+  <div class="wrapx split2">
+    <div class="sec-head"><h2>Talk to the bench.</h2><p>Questions, corrections, or a radio you'd like tested. Manufacturers: review units are welcome, and the cons get published either way.</p></div>
     <form class="form-card" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="contact">
       <p class="hp"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <div class="row2"><div><label for="c-name">Name *</label><input id="c-name" type="text" name="name" required autocomplete="name"></div><div><label for="c-email">Email *</label><input id="c-email" type="email" name="email" required autocomplete="email"></div></div>
       <div><label for="c-sub">Subject</label><select id="c-sub" name="subject"><option>General question</option><option>Review unit / testing request</option><option>Correction</option><option>Partnership / advertising</option><option>Other</option></select></div>
       <div><label for="c-msg">Message *</label><textarea id="c-msg" name="message" rows="5" required></textarea></div>
-      <div><button type="submit" class="btn">Send message</button></div>
+      <div><button type="submit" class="btn btn-ink">Send message</button></div>
     </form>
   </div>
 </section>

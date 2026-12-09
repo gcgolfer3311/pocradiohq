@@ -104,7 +104,7 @@ function reviewPage(r, allReviews) {
     <p>${r.summary}</p>
     <div class="specs-grid">${r.specs.map(s => `<span>${s}</span>`).join('')}</div>
     <div class="price-box">
-      <div><div style="font-size:.78rem;color:var(--sub);text-transform:uppercase;">Price</div><div class="price">${priceText}</div></div>
+      <div><div style="font-size:.78rem;color:var(--sub);">Price</div><div class="price">${priceText}</div></div>
       ${buyLink ? `<a href="${buyLink}" class="btn" rel="sponsored nofollow">Check Current Price</a>` : `<a href="#" class="btn" style="background:var(--bg2);border:1px solid var(--line);">Request a Quote</a>`}
     </div>
   </div>
@@ -131,7 +131,7 @@ function reviewPage(r, allReviews) {
     <h2>Compare with other POC radios</h2>
     <div class="related">
       ${related.map(x => `<a href="./${x.slug}.html">${x.name}</a>`).join('')}
-      <a href="../index.html#compare">POC vs GMRS vs Ham vs CB →</a>
+      <a href="../index.html#compare">POC vs GMRS vs Ham vs CB</a>
     </div>
   </section>
 </div>
@@ -183,7 +183,7 @@ function blogIndexPage(allPosts) {
   .post-grid{display:grid;gap:18px;margin-top:20px;}
   .post-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;}
   .post-card:hover{border-color:var(--accent2);text-decoration:none;}
-  .post-date{font-size:.76rem;color:var(--sub);text-transform:uppercase;letter-spacing:.03em;margin-bottom:8px;}
+  .post-date{font-size:.76rem;color:var(--sub);margin-bottom:8px;}
   .post-card h2{font-size:1.15rem;margin-bottom:8px;color:var(--text);}
   .post-card p{color:var(--sub);font-size:.9rem;}
   .post-tags{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
@@ -296,7 +296,7 @@ function postPage(p, allPosts) {
     <h2>More from the blog</h2>
     <div class="related">
       ${related.map(x => `<a href="./${x.slug}.html">${x.title}</a>`).join('')}
-      <a href="./">All posts →</a>
+      <a href="./">All posts</a>
     </div>
   </section>
 </div>
@@ -396,7 +396,7 @@ function usecasePage(uc) {
 ${schema.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
 <style>
   .uc-tbl{width:100%;font-size:.9rem;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card);}
-  .uc-tbl th{font:600 .64rem/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--m2);text-align:left;padding:12px 14px;background:var(--panel);border-bottom:1px solid var(--line2);}
+  .uc-tbl th{font:700 .88rem/1.2 var(--sans);color:var(--sub);text-align:left;padding:12px 14px;background:var(--card2);border-bottom:1px solid var(--line2);}
   .uc-tbl td{padding:12px 14px;border-bottom:1px solid var(--line);color:var(--sub);vertical-align:middle;}
   .uc-tbl tr:last-child td{border-bottom:none;}
   .uc-tbl .mono{font-family:var(--mono);color:var(--text);white-space:nowrap;}
@@ -404,11 +404,11 @@ ${schema.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</scri
   .uc-pick{display:grid;grid-template-columns:150px 1fr;gap:22px;padding:24px 0;border-bottom:1px solid var(--line);}
   .uc-pick:last-child{border-bottom:none;}
   .uc-pick img{width:150px;height:200px;object-fit:cover;border-radius:8px;border:1px solid var(--line2);}
-  .uc-role{font:600 .66rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+  .uc-role{font:600 .82rem/1 var(--mono);color:var(--accent);margin-bottom:8px;}
   .uc-pick h3{font-size:1.35rem;margin-bottom:8px;}
   .uc-pick h3 a{color:var(--text);}
   .uc-watch{font-size:.86rem;color:var(--m2);margin:6px 0 14px;}
-  .uc-watch b{font:600 .66rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--bad);margin-right:6px;}
+  .uc-watch b{font:600 .82rem/1 var(--mono);color:var(--bad);margin-right:6px;}
   .uc-cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
   .needs{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
   .needs div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;}
@@ -417,7 +417,7 @@ ${schema.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</scri
   .faq-item{padding:14px 0;border-bottom:1px solid var(--line);}
   .faq-item h3{font-size:1.05rem;margin-bottom:6px;}
   .faq-item p{margin:0;}
-  .updated{font:500 .72rem/1.4 var(--mono);letter-spacing:.06em;color:var(--m2);text-transform:uppercase;}
+  .updated{font:500 .72rem/1.4 var(--mono);color:var(--m2);}
   @media(max-width:620px){.uc-pick{grid-template-columns:1fr;}.uc-pick img{width:120px;height:160px;}.needs{grid-template-columns:1fr;}}
 </style>
 <!-- Google tag (gtag.js) -->
@@ -464,7 +464,7 @@ ${schema.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</scri
         ${sigBars(p.r.score)}
         <p style="margin-top:12px;">${p.why}</p>
         <p class="uc-watch"><b>Watch out</b>${p.r.watchOut}</p>
-        <div class="uc-cta"><a class="btn" href="${p.r.buy}"${buyAttr(p.r.buy)}>${p.r.buyLabel} · ${p.r.price}</a><a href="../${p.r.path}">Full review →</a></div>
+        <div class="uc-cta"><a class="btn" href="${p.r.buy}"${buyAttr(p.r.buy)}>${p.r.buyLabel} (${p.r.price})</a><a href="../${p.r.path}">Full review</a></div>
       </div>
     </div>`).join('')}
   </section>
@@ -518,9 +518,9 @@ function dealsPage() {
     <div class="deal-top"><h3><a href="./${r.path}">${r.name}</a></h3>${sigBars(r.score)}</div>
     <div class="deal-price"><span>${has ? x.where : 'Typical price'}</span><b>${has ? x.price : r.price}</b></div>
     ${x.code ? `<div class="deal-code">Code <b>${x.code}</b></div>` : ''}
-    <p>${has ? x.note : 'No holiday deal confirmed yet. We check this page daily through Cyber Monday.'}</p>
+    <p>${has ? x.note : 'No sale confirmed. This is the typical street price; check the seller for the current price.'}</p>
     <p class="deal-why"><b>Why it's on the bench:</b> ${r.bestAt}. <b>Watch out:</b> ${r.watchOut}.</p>
-    <div class="deal-cta"><a class="btn" href="${x.link || r.buy}"${buyAttr(x.link || r.buy)}>${x.linkLabel || r.buyLabel}</a>${x.alt ? `<a class="btn btn-ghost" href="${x.alt}" rel="sponsored nofollow" target="_blank">${x.altLabel}</a>` : ''}<a href="./${r.path}">Review →</a></div>
+    <div class="deal-cta"><a class="btn" href="${x.link || r.buy}"${buyAttr(x.link || r.buy)}>${x.linkLabel || r.buyLabel}</a>${x.alt ? `<a class="btn btn-ghost" href="${x.alt}" rel="sponsored nofollow" target="_blank">${x.altLabel}</a>` : ''}<a href="./${r.path}">Read the review</a></div>
   </div>
 </article>`;
   }).join('\n');
@@ -549,15 +549,15 @@ function dealsPage() {
   .deal h3 a{color:var(--text);}
   .deal-price{display:flex;align-items:baseline;gap:4px 10px;margin-bottom:8px;flex-wrap:wrap;}
   .deal-price b{white-space:nowrap;}
-  .deal-price span{font:600 .62rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--m2);}
-  .deal-price b{font:700 1.25rem/1 var(--mono);color:var(--lcd);}
-  .deal-code{display:inline-block;border:1px dashed var(--accent);color:var(--accent);font:600 .72rem/1 var(--mono);letter-spacing:.08em;padding:6px 9px;border-radius:4px;margin-bottom:8px;}
+  .deal-price span{font:600 .82rem/1 var(--mono);color:var(--m2);}
+  .deal-price b{font:800 1.3rem/1 var(--sans);color:var(--text);}
+  .deal-code{display:inline-block;border:1px dashed var(--accent);color:var(--accent);font:600 .72rem/1 var(--mono);padding:6px 9px;border-radius:4px;margin-bottom:8px;}
   .deal p{font-size:.9rem;margin-bottom:8px;}
   .deal-why{color:var(--m2);font-size:.84rem!important;}
-  .deal-why b{font:600 .62rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--sub);}
+  .deal-why b{font:600 .82rem/1 var(--mono);color:var(--sub);}
   .deal-cta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px;}
   .deal-cta .btn{padding:10px 14px;font-size:.7rem;}
-  .checked{font:600 .7rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--good);}
+  .checked{font:600 .7rem/1.4 var(--mono);color:var(--good);}
   @media(max-width:620px){.deal{grid-template-columns:96px 1fr;gap:14px;padding:12px;}.deal-img img{width:96px;height:128px;}}
 </style>
 <!-- Google tag (gtag.js) -->
@@ -577,8 +577,8 @@ function dealsPage() {
     <span class="badge">${d.season}</span>
     <h1>PoC radio deals, checked by hand</h1>
     <p class="checked">Prices last checked ${checked}</p>
-    <p style="max-width:65ch;margin-top:12px;">Every radio here has been on our bench, so you're only looking at radios worth buying. We list a deal or code only after confirming it on the seller's page; otherwise you see the normal price. Prices change fast this week, so check the seller before you pay.</p>
-    <div class="spec-note" style="margin-top:16px;"><strong>Gift tip</strong>Buy pairs: one radio can't talk to anything. Some brands ship from China (Radtel lists 8–15 days, or 3–7 from a local warehouse), so order early for the holidays. New to PoC? Start with the <a href="./guides/walkie-talkie-gift-guide.html">gift guide</a>.</div>
+    <p style="max-width:65ch;margin-top:12px;">Every radio here has been on our bench, so you're only looking at radios worth buying. We list a deal or code only after confirming it on the seller's page; otherwise you see the normal price. Prices change often, so check the seller before you pay.</p>
+    <div class="spec-note" style="margin-top:16px;"><strong>Ordering for Christmas?</strong>Buy pairs: one radio can't talk to anything. Check the delivery date at checkout, since some listings ship from overseas (Radtel lists 8–15 days, or 3–7 from a local warehouse). Mailing one on yourself? USPS recommends sending by Dec 17 (Ground Advantage) or Dec 18 (Priority Mail) for the lower 48. New to PoC? Start with the <a href="./guides/walkie-talkie-gift-guide.html">gift guide</a>.</div>
   </div>
   <section class="block">
     <div class="deals">
