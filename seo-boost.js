@@ -57,7 +57,7 @@ function boostPage(html, rel, { SITE, bench, dates, videos }) {
   if (v) {
     const o = { "@context": "https://schema.org", "@type": "VideoObject", "name": v.name, "description": v.description, "uploadDate": v.uploadDate, "duration": v.duration,
       "author": { "@type": "Person", "name": "Michael Smith", "url": AUTHOR_URL } };
-    if (v.youtube) Object.assign(o, { "thumbnailUrl": [`https://i.ytimg.com/vi/${v.youtube}/hqdefault.jpg`], "embedUrl": `https://www.youtube.com/embed/${v.youtube}`, "contentUrl": `https://www.youtube.com/shorts/${v.youtube}` });
+    if (v.youtube) Object.assign(o, { "thumbnailUrl": [`https://i.ytimg.com/vi/${v.youtube}/hqdefault.jpg`], "embedUrl": `https://www.youtube.com/embed/${v.youtube}`, "contentUrl": v.short === false ? `https://www.youtube.com/watch?v=${v.youtube}` : `https://www.youtube.com/shorts/${v.youtube}` });
     else Object.assign(o, { "thumbnailUrl": [`${SITE}/${v.thumbnail}`], "contentUrl": `${SITE}/${v.file}` });
     add.push(ld(o));
   }

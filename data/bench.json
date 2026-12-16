@@ -170,6 +170,70 @@
       "updated": "November 2026"
     },
     {
+      "slug": "alervites-at1",
+      "name": "Alervites AT1",
+      "path": "reviews/alervites-at1-review.html",
+      "score": 4.4,
+      "badge": "Best for Talk Groups",
+      "cat": "Handheld · 4G LTE · 120 g · SIM + data included",
+      "img": "images/card_alervites_at1_test.webp",
+      "price": "$126 / 2-pack",
+      "buy": "https://www.baofengradio.com/products/alervites-at1",
+      "buyLabel": "Check price at Baofeng",
+      "bestAt": "Clear coast-to-coast audio and 66 groups on a dedicated knob",
+      "watchOut": "Closed Ola Radio platform; no Wi-Fi or off-grid fallback",
+      "ptt": null,
+      "lcd": [
+        [
+          "RANGE",
+          "AZ TO PA, 1,800+ MI"
+        ],
+        [
+          "AUDIO",
+          "LOUD AND CLEAR"
+        ],
+        [
+          "GROUPS",
+          "66 ON A KNOB"
+        ],
+        [
+          "MONTHLY FEE",
+          "NONE"
+        ]
+      ],
+      "desc": "Baofeng's PoC radio. From Arizona we talked with operators in Indiana (1,400+ miles) and Pennsylvania (1,800+ miles) on a public group, loud and clear both ways. The 2-pack ships with SIMs and a 3-year data plan, and the sellers say renewal after that costs nothing. It's a closed system: no Zello, no Wi-Fi fallback, and no talk without cell signal.",
+      "cost": {
+        "hw": 63,
+        "renew": 0,
+        "src": "Baofeng store: $125.99 per 2-pack (Dec 15, 2026); Radioddity also lists a pair offer at $119.99. 3-year data plan (800 MB/month per Radioddity) included, then renewal at no cost with your SIM ID, per both sellers"
+      },
+      "checked": "December 15, 2026",
+      "faq": [
+        [
+          "Does the Alervites AT1 have a monthly fee?",
+          "No. Each radio ships with a pre-installed SIM and a 3-year data plan (800 MB a month, per Radioddity). Baofeng and Radioddity both say that when the plan ends, you send them the SIM ID and they renew it at no cost. That promise depends on the seller, so treat it as a promise, not a contract."
+        ],
+        [
+          "How far can the Alervites AT1 talk?",
+          "Anywhere both radios have LTE signal. In our test from Arizona we talked with operators in Indiana (about 1,400 miles) and Pennsylvania (about 1,800 miles) on a public group, and both reported our audio as loud and clear."
+        ],
+        [
+          "Can the Alervites AT1 use Zello or talk to other PoC radios?",
+          "No. It runs only on Baofeng's own Ola Radio platform. It can't load Zello or apps, and it can't talk to other PoC brands."
+        ],
+        [
+          "Can the Alervites AT1 listen to more than one group?",
+          "Yes. The Monitor Set menu lets you tick several groups to listen to at once, like dual watch on a ham radio. You can belong to up to 66 groups and switch between them with the top knob."
+        ],
+        [
+          "Does the Alervites AT1 work without cell service?",
+          "No. There is no Wi-Fi fallback and no FRS or UHF backup, so with no cell signal it can't talk at all. If you need that, look at a dual-mode radio like the TIDRADIO TD-M2 Pro."
+        ]
+      ],
+      "updated": "December 2026",
+      "renewNote": "3-year data plan included; renewal at no cost with your SIM ID, per the sellers"
+    },
+    {
       "slug": "tidradio-td-m2-pro",
       "name": "TIDRADIO TD-M2 Pro",
       "path": "reviews/tidradio-td-m2-pro-review.html",

@@ -230,7 +230,7 @@ function brandify(html, { prefix, bench, kind, rel }) {
   if (kind === 'review' || kind === 'ht') {
     const heroEnd = /(<div class="review-hero">[\s\S]*?<h1[^>]*>[\s\S]*?<\/h1>)/;
     if (tested) {
-      const stamp = `\n    <div class="bench-stamp"><b></b>Bench tested by ${AUTHOR.name}, ${AUTHOR.call}</div>${entry ? '\n    ' + keyFacts(entry, bench.pricesChecked) : ''}`;
+      const stamp = `\n    <div class="bench-stamp"><b></b>Bench tested by ${AUTHOR.name}, ${AUTHOR.call}</div>${entry ? '\n    ' + keyFacts(entry, entry.checked || bench.pricesChecked) : ''}`;
       html = html.replace(heroEnd, m => m + stamp);
       foot = (entry ? faqBlock(entry) + '\n' : '') + authorCard(prefix) + '\n' + foot + (entry ? '\n' + buyBar(entry) : '');
       if (entry) html = html.replace('</head>', () => `${faqSchema(entry)}\n</head>`).replace(/<body([^>]*)>/, '<body$1 class="has-buybar">');
