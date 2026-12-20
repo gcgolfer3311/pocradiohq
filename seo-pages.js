@@ -396,7 +396,7 @@ function buildSeoPages({ distDir, bench, SITE, BUILD_DATE }) {
     ['Do you need a license for a PoC radio?', 'No. PoC radios use cellular data like a phone, so no FCC license is needed. Only extra radio modes on some models need one: GMRS requires an FCC license, while FRS is license-free.'],
     ['Do PoC radios require a subscription?', `Most consumer PoC radios have no monthly fee. They include a SIM with service, then renew yearly: ${renewals.map(r => `${r.name} ${r.cost.renew === 0 ? '$0 (seller lists lifetime data)' : money(r.cost.renew)}`).join(', ')}. Business platforms such as PeakPTT bill monthly per radio.`],
     ['Is a PoC radio better than a phone app like Zello?', 'A phone app is free if everyone has a smartphone. A PoC radio adds a physical talk button, a louder speaker, its own battery and SIM, and works for kids or crews who should not need a phone. See our Zello vs PoC radio comparison.'],
-    ['Is there a delay on PoC radios?', 'Yes. Voice travels through the network and a server, so there is a short gap after pressing talk. We measured about 1 to 2 seconds on the Radtel P8 and Herda HP1.'],
+    ['Is there a delay on PoC radios?', 'Yes. Voice travels through the network and a server, so there is a short gap after pressing talk. We measured about 1 to 2 seconds on the Radtel P8 and Herda HP1, and up to 4 to 5 seconds on the slowest radios we have timed.'],
     ['Do PoC radios have GPS?', 'Some do. GPS and SOS are common on business models (the Wouxun KG-WV9 is listed with both), while many budget radios skip GPS or sell it as a separate version, as Radtel does with the P8.'],
     ['What is the best PoC radio?', `Of the radios we have tested by hand, the ${topPick.name} ranks highest. The ${cheapest.name} is the cheapest to own over three years. See our full ranking of tested radios.`]
   ];
@@ -420,7 +420,7 @@ function buildSeoPages({ distDir, bench, SITE, BUILD_DATE }) {
       <li><strong>A PoC server relays it.</strong> The radio maker's platform (for example GXIN, Odmaster or Ola Radio) receives the audio and knows which radios are in your group.</li>
       <li><strong>Every radio in the group plays it.</strong> They can be in the next room or another state. Distance makes no difference as long as each radio has signal.</li>
     </ol>
-    <p>Because the voice takes that trip through the network, every PoC radio has a short delay. We measured 1 to 2 seconds on the radios we have timed. <a href="./poc-radio-ptt-delay.html">PTT delay, measured</a>.</p>
+    <p>Because the voice takes that trip through the network, every PoC radio has a short delay. We measured about 1 to 5 seconds on the radios we have timed. <a href="./poc-radio-ptt-delay.html">PTT delay, measured</a>.</p>
   </section>
 
   <section class="block">
@@ -512,14 +512,19 @@ function buildSeoPages({ distDir, bench, SITE, BUILD_DATE }) {
 `}));
 
   // 6. PTT delay data page (bench driven: only measured values, never guesses)
-  const timed = bench.tested.filter(r => r.ptt && /\d/.test(r.ptt));
+  const pttHi = r => Math.max(...(r.ptt.match(/\d+(\.\d+)?/g) || ['99']).map(Number));
+  const pttLo = r => Math.min(...(r.ptt.match(/\d+(\.\d+)?/g) || ['99']).map(Number));
+  const timed = bench.tested.filter(r => r.ptt && /\d/.test(r.ptt)).sort((a, b) => pttHi(a) - pttHi(b) || pttLo(a) - pttLo(b));
+  const fastHi = timed.length ? pttHi(timed[0]) : 2, slowHi = timed.length ? pttHi(timed[timed.length - 1]) : 2;
+  const fastest = timed.filter(r => pttHi(r) === fastHi).map(r => r.name);
   const untimed = bench.tested.filter(r => !(r.ptt && /\d/.test(r.ptt)));
   write('poc-radio-ptt-delay', page({ ...ctx, slug: 'poc-radio-ptt-delay', crumb: 'PTT delay, measured',
     title: 'PoC Radio PTT Delay: Measured on Radios We Tested',
     desc: 'How long after pressing PTT does the other radio hear you? Delay we measured on bench-tested PoC radios, what causes it, and how to talk around it.',
     img: by['radtel-p8'].img,
     faq: [
-      ['How much delay does a PoC radio have?', `On the radios we've timed so far, about ${timed.map(r => r.ptt).filter((v, i, a) => a.indexOf(v) === i).join(' or ')} from pressing PTT to the other radio hearing you (${timed.map(r => r.name).join(', ')}). Every PoC radio has some delay, because voice travels through the cell network and a server rather than radio to radio.`],
+      ['How much delay does a PoC radio have?', `On the ${timed.length} radios we've timed, between about ${Math.min(...timed.map(pttLo))} and ${slowHi} seconds from pressing PTT to the other radio hearing you: ${timed.map(r => `${r.name} ${r.ptt.replace(/^About /, 'about ')}`).join(', ')}. Every PoC radio has some delay, because voice travels through the cell network and a server rather than radio to radio.`],
+      ['Which PoC radio has the shortest delay?', `In our tests, the ${fastest.join(', ').replace(/, ([^,]*)$/, ' and $1')} ${fastest.length > 1 ? 'were' : 'was'} quickest, at up to ${fastHi} seconds. The slowest we've timed took ${timed[timed.length - 1].ptt.replace(/^About /, 'about ').replace(' s', ' seconds')}.`],
       ['Why do PoC radios have a delay?', 'Your voice goes from the radio over the cell network to the PoC provider\'s server, then back out to every radio in the group. Each hop adds time, and a weak signal adds more. A regular walkie talkie sends straight radio to radio, so it has almost no delay.'],
       ['How do you talk on a radio with a delay?', 'Press PTT, wait about a second, then speak, and hold the button a beat after your last word. Otherwise the first and last words get clipped.'],
       ['How do you measure PTT delay?', 'We time from pressing the talk button on one radio to the other radio starting to play, with a stopwatch or on video. Radios we haven\'t timed yet are marked "not timed" rather than given a guess.']
@@ -530,7 +535,7 @@ function buildSeoPages({ distDir, bench, SITE, BUILD_DATE }) {
     <h1>PoC radio PTT delay, measured</h1>
     <p class="updated">Updated ${comp.checked}. Timed by Michael Smith, KM7FMJ</p>
     <p style="max-width:65ch;margin-top:14px;">PTT delay is the gap between pressing the talk button and the other radio hearing you. Spec sheets don't list it and most reviews skip it, but it decides how natural a PoC radio feels to talk on. These are the numbers we've measured ourselves.</p>
-    <div class="verdict-box" style="margin-top:18px;"><p style="margin:0;"><strong>Short answer:</strong> expect about ${timed.length ? timed[0].ptt : '1–2 s'} on a good signal. Press PTT, wait a beat, then talk.</p></div>
+    <div class="verdict-box" style="margin-top:18px;"><p style="margin:0;"><strong>Short answer:</strong> between about ${Math.min(...timed.map(pttLo))} and ${slowHi} seconds on the radios we've timed. The quickest were the ${fastest.join(', ').replace(/, ([^,]*)$/, ' and $1')}. Press PTT, wait a beat, then talk.</p></div>
   </div>
 
   <section class="block">
@@ -538,7 +543,7 @@ function buildSeoPages({ distDir, bench, SITE, BUILD_DATE }) {
     <div class="tblx"><table class="ct">
       <thead><tr><th>Radio</th><th>PTT delay</th><th>Our score</th><th>Price</th></tr></thead>
       <tbody>
-        ${timed.map(r => `<tr><td><a href="../${r.path}">${r.name}</a></td><td class="mono w">${r.ptt}</td><td>${rating(r.score)}</td><td class="mono">${r.price}</td></tr>`).join('\n        ')}
+        ${timed.map(r => `<tr><td><a href="../${r.path}">${r.name}</a></td><td class="mono${pttHi(r) === fastHi ? ' w' : ''}">${r.ptt}</td><td>${rating(r.score)}</td><td class="mono">${r.price}</td></tr>`).join('\n        ')}
         ${untimed.map(r => `<tr><td><a href="../${r.path}">${r.name}</a></td><td>${r.ptt ? r.ptt : '<span class="note">Not timed yet</span>'}</td><td>${rating(r.score)}</td><td class="mono">${r.price}</td></tr>`).join('\n        ')}
       </tbody>
     </table></div>
@@ -678,7 +683,7 @@ ${GTAG}
         ${row('Our score', rating(A.score), rating(B.score), scoreWin)}
         ${row('Best at', A.bestAt, B.bestAt)}
         ${row('Watch out for', A.watchOut, B.watchOut)}
-        ${row('PTT delay', A.ptt || 'Not timed yet', B.ptt || 'Not timed yet')}
+        ${row('PTT delay', A.ptt || 'Not timed yet', B.ptt || 'Not timed yet', A.ptt && B.ptt && /\d/.test(A.ptt) && /\d/.test(B.ptt) ? (pttHi(A) < pttHi(B) ? 'A' : pttHi(B) < pttHi(A) ? 'B' : '') : '')}
         ${row('Works with no cell signal', offNetText(A), offNetText(B), offA && !offB ? 'A' : offB && !offA ? 'B' : '')}
         ${row('Type', A.cat.replace(/ · /g, ', '), B.cat.replace(/ · /g, ', '))}
         ${row('Price', A.price, B.price)}
@@ -708,7 +713,7 @@ ${GTAG}
   const terms = [
     ['PoC (Push-to-Talk over Cellular)', 'A walkie talkie that sends your voice as data over the 4G LTE cell network instead of over radio spectrum. Range is anywhere both radios have signal. No FCC license is needed.', './what-is-a-poc-radio.html'],
     ['PTT (push to talk)', 'The talk button. Hold it to speak, let go to listen. Only one person in a group talks at a time.'],
-    ['PTT delay', 'The gap between pressing PTT and the other radio hearing you. Every PoC radio has some, because voice goes through a server. We measured about 1 to 2 seconds on the radios we have timed.', './poc-radio-ptt-delay.html'],
+    ['PTT delay', 'The gap between pressing PTT and the other radio hearing you. Every PoC radio has some, because voice goes through a server. We measured about 1 to 5 seconds on the radios we have timed.', './poc-radio-ptt-delay.html'],
     ['Half duplex', 'One person talks at a time, like any walkie talkie. Phones are full duplex: both people can talk at once.'],
     ['Group call', 'A transmission heard by everyone in your talk group. This is how most PoC radios are used.'],
     ['Private call', 'A one-to-one call to a single radio in your group, without the rest of the group hearing it. Not every radio supports it.'],

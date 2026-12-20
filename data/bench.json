@@ -118,7 +118,7 @@
       "buyLabel": "Check Price",
       "bestAt": "PoC, analog UHF, shortwave and internet radio in one",
       "watchOut": "Use 2.4 GHz WiFi for PoC; compact for big hands",
-      "ptt": null,
+      "ptt": "4–5 s",
       "desc": "A PoC radio, a 2W analog UHF walkie-talkie and a TEF6686 shortwave/AM/FM receiver with internet radio, all in one handheld. PTT was excellent on 2.4 GHz WiFi; the analog UHF side is weak, as expected at 2W.",
       "cost": null,
       "faq": [
@@ -150,7 +150,7 @@
       "buyLabel": "Check Price",
       "bestAt": "Rugged aluminum body, great sound, readable screen",
       "watchOut": "Heavy at 300 g; no public group directory",
-      "ptt": null,
+      "ptt": "About 2 s",
       "desc": "An aluminum alloy body and dust-proof, noise-reducing speaker that earn the outdoor pitch, with great sound and an easy-to-read screen. It is heavier than most, and there is no public directory for finding other users.",
       "cost": null,
       "faq": [
@@ -182,15 +182,15 @@
       "buyLabel": "Check price at Baofeng",
       "bestAt": "Clear coast-to-coast audio and 66 groups on a dedicated knob",
       "watchOut": "Closed Ola Radio platform; no Wi-Fi or off-grid fallback",
-      "ptt": null,
+      "ptt": "About 2 s",
       "lcd": [
         [
           "RANGE",
           "AZ TO PA, 1,800+ MI"
         ],
         [
-          "AUDIO",
-          "LOUD AND CLEAR"
+          "PTT DELAY",
+          "ABOUT 2 S"
         ],
         [
           "GROUPS",
@@ -246,7 +246,7 @@
       "buyLabel": "Check Price",
       "bestAt": "Two PTT buttons: nationwide PoC plus local FRS",
       "watchOut": "Odmaster app is buggy; groups are hard to find",
-      "ptt": null,
+      "ptt": "About 3 s",
       "desc": "The cheapest way into dual-mode: PTT1 talks over LTE nationwide, PTT2 drops to license-free FRS when there is no signal. Solid in hand with clear audio. The Odmaster app is the weak spot.",
       "cost": {
         "hw": 74,
@@ -282,7 +282,7 @@
       "buyLabel": "Request a Quote",
       "bestAt": "Group and member calling built into the radio menu",
       "watchOut": "Not sold through US retail; quote-only",
-      "ptt": null,
+      "ptt": "4–5 s",
       "desc": "Group and member calling run from the radio's own menu, with no app needed mid-call, backed by Wouxun's long two-way radio track record. Ordered direct from Wouxun or a distributor.",
       "cost": null,
       "faq": [
