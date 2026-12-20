@@ -578,7 +578,7 @@ function dealsPage() {
     <h1>PoC radio deals, checked by hand</h1>
     <p class="checked">Prices last checked ${checked}</p>
     <p style="max-width:65ch;margin-top:12px;">Every radio here has been on our bench, so you're only looking at radios worth buying. We list a deal or code only after confirming it on the seller's page; otherwise you see the normal price. Prices change often, so check the seller before you pay.</p>
-    <div class="spec-note" style="margin-top:16px;"><strong>Ordering for Christmas?</strong>Buy pairs: one radio can't talk to anything. Check the delivery date at checkout, since some listings ship from overseas (Radtel lists 8–15 days, or 3–7 from a local warehouse). Mailing one on yourself? USPS recommends sending by Dec 17 (Ground Advantage) or Dec 18 (Priority Mail) for the lower 48. New to PoC? Start with the <a href="./guides/walkie-talkie-gift-guide.html">gift guide</a>.</div>
+    <div class="spec-note" style="margin-top:16px;"><strong>Buying as a gift?</strong>Buy pairs: one radio can't talk to anything. Check the delivery date at checkout, since some listings ship from overseas (Radtel lists 8–15 days, or 3–7 from a local warehouse).</div>
   </div>
   <section class="block">
     <div class="deals">
