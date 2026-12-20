@@ -162,14 +162,14 @@ function alternativesPage(ctx, key, cfg) {
   <div class="review-hero">
     <span class="badge">Alternatives, picks bench tested</span>
     <h1>${cfg.h1}</h1>
-    <p class="updated">Updated ${comp.checked}. By Michael Smith, KM7FMJ</p>
+    <p class="updated">Updated ${c.checked || comp.checked}. By Michael Smith, KM7FMJ</p>
     <p style="max-width:65ch;margin-top:14px;">${cfg.intro}</p>
     <div class="verdict-box" style="margin-top:18px;"><p style="margin:0;"><strong>Short answer:</strong> ${cfg.short(cheapest, theirs, money)}</p></div>
   </div>
 
   <section class="block">
     <h2>${c.model} at a glance</h2>
-    <p class="note">We haven't tested ${c.name} radios. Everything in this box comes from ${c.name}'s own product page, checked ${comp.checked}. <a href="${c.site}" target="_blank" rel="noopener">See ${c.name}'s listing</a>${c.amazon ? ` or <a href="${c.amazon}" rel="sponsored nofollow" target="_blank">check it on Amazon</a>` : ''}.</p>
+    <p class="note">We haven't tested ${c.name} radios. Everything in this box comes from ${c.name}'s own product page, checked ${c.checked || comp.checked}. <a href="${c.site}" target="_blank" rel="noopener">See ${c.name}'s listing</a>${c.amazon ? ` or <a href="${c.amazon}" rel="sponsored nofollow" target="_blank">check it on Amazon</a>` : ''}.</p>
     <div class="facts">${c.facts.map(([k, v]) => `<div><b>${k}</b><p>${v}</p></div>`).join('')}</div>
   </section>
 
@@ -183,7 +183,7 @@ function alternativesPage(ctx, key, cfg) {
         ${rows.map(x => `<tr><td><a href="../${x.r.path}">${x.r.name}</a></td><td class="mono">${money(x.r.cost.hw)}</td><td>${x.r.cost.renew ? `${money(x.r.cost.renew)} per radio per year after year 1` : 'No renewal (seller lists lifetime data)'}</td><td class="mono${x === cheapest ? ' w' : ''}">${money(x.y3)}</td><td class="mono">${money(x.y3 / n / 36)}</td></tr>`).join('\n        ')}
       </tbody>
     </table></div>
-    <p class="note">Prices checked ${comp.checked}. ${cfg.costNote || ''}</p>
+    <p class="note">${c.name} prices checked ${c.checked || comp.checked}; tested radio prices from our reviews. ${cfg.costNote || ''}</p>
   </section>
 
   <section class="block">
@@ -223,16 +223,17 @@ function buildSeoPages({ distDir, bench, SITE, BUILD_DATE }) {
     short: (ch, theirs) => `four Rapid Radios G1s come to about ${money(theirs)} over three years at the 2-pack price. Four ${ch.r.name}s come to about ${money(threeYr(ch.r.cost, 4))}, and the Radtel P8, our best-sounding radio, about ${y3('radtel-p8')}. Unless you need what Rapid Radios uniquely offers (below), a tested alternative saves most of that money.`,
     costNote: 'Rapid Radios auto-pay lowers renewal to $40, which brings four G1s to about ' + money(4 * rr.hw + 4 * 40 * 2) + '. Buying the 4-pack ($699) instead of two 2-packs saves another $99.',
     picks: [
-      ['radtel-p8', 'Best overall swap', 'Clear, loud audio and a solid zinc-alloy body, SIMs included for year one and about $10 a radio to renew. Expect a 1 to 2 second PTT delay.'],
-      ['carrborg-x13', 'No renewal at all', 'The seller lists lifetime free data, so the purchase price is the whole cost. Brightest screen we tested; slower to key up and bigger in hand.'],
-      ['tidradio-td-m2-pro', 'Works with no signal', 'A second PTT button talks on license-free FRS with no network, which the G1 can\'t do. $9.99 a year to renew; the Odmaster app is buggy.'],
-      ['herda-hp1', 'Smallest and loudest for size', 'At 63 g it disappears on a neck strap, and the 2W speaker carries. Renewal is $25 a year, still half of Rapid Radios.']
+      ['radtel-p8', 'Best overall swap', 'Clear, loud audio and a solid zinc-alloy body, SIMs included for year one and about $10 a radio to renew. Measured 1 to 2 seconds of PTT delay, tied for quickest on our bench.'],
+      ['alervites-at1', 'No renewal fee, 2 s delay', 'Baofeng\'s PoC radio: a 3-year data plan is included and the sellers say renewal after that costs nothing. We talked Arizona to Pennsylvania with clear audio and measured about 2 seconds of delay.'],
+      ['tidradio-td-m2-pro', 'Works with no signal', 'A second PTT button talks on license-free FRS with no network, which Rapid Radios can\'t do. $9.99 a year to renew; about 3 seconds of delay.'],
+      ['herda-hp1', 'Smallest and loudest for size', 'At 63 g it disappears on a neck strap, and the 2W speaker carries. Renewal is $25 a year, half of Rapid Radios, with 1 to 2 seconds of delay.']
     ],
-    fair: 'Rapid Radios also lists a large 8800 mAh battery, which, if it holds up, would outlast the radios we\'ve tested. We can\'t confirm that until we test one.',
+    fair: 'Rapid Radios also lists a large 8800 mAh battery on the G1, which, if it holds up, would outlast the radios we\'ve tested, and the new R1 adds Wi-Fi backup for when towers are down. We can\'t confirm either until we test one; we\'ve asked Rapid Radios for review units.',
     faq: (ch, theirs) => [
       ['Is there a cheaper alternative to Rapid Radios?', `Yes. The radios on our bench cost about $61 to $95 a radio against about $200 for a Rapid Radios G1 at the 2-pack price. Over three years, four ${ch.r.name}s cost about ${money(threeYr(ch.r.cost, 4))} and four Radtel P8s about ${y3('radtel-p8')}, against about ${money(theirs)} for four G1s.`],
       ['How much does Rapid Radios cost per year after the first year?', `Rapid Radios lists renewal at $50 per radio per year, or $40 per radio per year with auto-pay. The first year of service is included.`],
-      ['Is Rapid Radios on Amazon?', `Yes. As of ${comp.checked} the Rapid Radios G1 2-pack is listed on Amazon at $399, the same price as on Rapid Radios' own site.`],
+      ['Is Rapid Radios in stock?', `When we checked on ${rr.checked}, every G1 and R1 pack showed as sold out on Rapid Radios' own site. Check their site for restock dates, or see the tested alternatives on this page.`],
+      ['What is the Rapid Radios R1?', 'Rapid Radios\' newer model: $399 for one radio or $699 for two, IPX6 water resistance, LTE plus Wi-Fi backup, paging and groups up to 200 users, per Rapid Radios\' product page. Renewal is the same $50 per radio per year after year one.'],
       ['Have you tested Rapid Radios?', 'Not yet. Everything we say about Rapid Radios comes from its own product pages. Every alternative on this page was tested by hand.']
     ]
   }));

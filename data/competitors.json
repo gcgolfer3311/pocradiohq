@@ -7,7 +7,7 @@
     "maker": "Rapid Radios, a Grand Rapids, Michigan company (part of Rapid Consulting LLC)",
     "site": "https://rapidradios.com/products/rapid-radios-nationwide-ptt-walkie-talkie",
     "amazon": "https://www.amazon.com/dp/B0F2GK2JPG?tag=pocradio-20",
-    "priceText": "$399 per 2-pack (about $200 a radio), on Rapid Radios' site and Amazon",
+    "priceText": "$399 per 2-pack (about $200 a radio) on Rapid Radios' site",
     "packs": "2-pack $399, 3-pack $549.99, 4-pack $699, 6-pack $899, 10-pack $1,495",
     "hw": 199.5,
     "renew": 50,
@@ -15,18 +15,41 @@
     "upfrontExtra": 0,
     "renewText": "First year included, then $50 per radio per year ($40 with auto-pay)",
     "facts": [
-      ["Price", "$399 per 2-pack on rapidradios.com and Amazon; packs up to 10 radios ($1,495)"],
-      ["Service", "First year included; then $50 per radio per year, or $40 on auto-pay; no monthly bill"],
-      ["Network", "Multi-carrier SIM that connects to Verizon, AT&T or T-Mobile"],
-      ["Battery", "8800 mAh listed, USB-C, \"5+ days\" standby claimed"],
-      ["Weight", "165 g listed"],
-      ["Other models", "RAD1 (LTE + Wi-Fi, IPX6 listed) from $399 for one radio; a base/car unit for $299"]
+      [
+        "Price",
+        "G1: $399 per 2-pack; packs up to 10 radios ($1,495)"
+      ],
+      [
+        "Stock",
+        "Every G1 and R1 pack showed sold out on Rapid Radios' site on December 20, 2026"
+      ],
+      [
+        "Service",
+        "First year included; then $50 per radio per year, or $40 on auto-pay; no monthly bill"
+      ],
+      [
+        "Network",
+        "Multi-carrier SIM that connects to Verizon, AT&T or T-Mobile"
+      ],
+      [
+        "Battery",
+        "G1: 8800 mAh listed, USB-C, \"5+ days\" standby claimed"
+      ],
+      [
+        "Weight",
+        "G1: 165 g listed"
+      ],
+      [
+        "New R1 model",
+        "$399 for one radio, $699 per 2-pack; IPX6, LTE plus Wi-Fi backup, paging, groups up to 200; 12-month warranty"
+      ]
     ],
     "stayIf": [
       "You want a US company with a Michigan phone line to call when something goes wrong.",
       "You want one SIM that can use any of the three big US carriers.",
-      "You want a matching base or car unit from the same brand."
-    ]
+      "You want Wi-Fi backup (R1) or a matching base or car unit from the same brand."
+    ],
+    "checked": "December 20, 2026"
   },
   "peakptt": {
     "name": "PeakPTT",
@@ -42,12 +65,30 @@
     "upfrontExtra": 19.95,
     "renewText": "$24.95 per radio per month from activation, month to month",
     "facts": [
-      ["Price", "$229 per radio, plus a $19.95 activation fee per radio"],
-      ["Service", "$24.95 per radio per month, billed from activation; month to month, no contract"],
-      ["Extras", "GPS tracking portal included; dispatch seat $12/month; phone app $9.95/user/month"],
-      ["Battery", "5200 mAh listed, 8–12 hours of use claimed"],
-      ["Rugged", "IP54 listed; 1.44-inch color screen; GPS"],
-      ["Guarantee", "45-day refund, minus airtime"]
+      [
+        "Price",
+        "$229 per radio, plus a $19.95 activation fee per radio"
+      ],
+      [
+        "Service",
+        "$24.95 per radio per month, billed from activation; month to month, no contract"
+      ],
+      [
+        "Extras",
+        "GPS tracking portal included; dispatch seat $12/month; phone app $9.95/user/month"
+      ],
+      [
+        "Battery",
+        "5200 mAh listed, 8–12 hours of use claimed"
+      ],
+      [
+        "Rugged",
+        "IP54 listed; 1.44-inch color screen; GPS"
+      ],
+      [
+        "Guarantee",
+        "45-day refund, minus airtime"
+      ]
     ],
     "stayIf": [
       "You need every radio on a live GPS map with a dispatcher console.",
