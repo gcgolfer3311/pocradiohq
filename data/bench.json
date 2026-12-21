@@ -201,17 +201,17 @@
           "NONE"
         ]
       ],
-      "desc": "Baofeng's PoC radio. From Arizona we talked with operators in Indiana (1,400+ miles) and Pennsylvania (1,800+ miles) on a public group, loud and clear both ways. The 2-pack ships with SIMs and a 3-year data plan, and the sellers say renewal after that costs nothing. It's a closed system: no Zello, no Wi-Fi fallback, and no talk without cell signal.",
+      "desc": "Baofeng's PoC radio. From Arizona we talked with operators in Indiana (1,400+ miles) and Pennsylvania (1,800+ miles) on a public group, loud and clear both ways. The 2-pack ships with SIMs and a 3-year data plan, and Baofeng says renewal after that costs nothing. It's a closed system: no Zello, no Wi-Fi fallback, and no talk without cell signal.",
       "cost": {
         "hw": 63,
         "renew": 0,
-        "src": "Baofeng store: $125.99 per 2-pack (Dec 15, 2026); Radioddity also lists a pair offer at $119.99. 3-year data plan (800 MB/month per Radioddity) included, then renewal at no cost with your SIM ID, per both sellers"
+        "src": "Baofeng official store: $125.99 per 2-pack (Dec 15, 2026); prices may change with market conditions. 3-year data plan included, then renewal at no additional cost with your SIM ID, per Baofeng"
       },
       "checked": "December 15, 2026",
       "faq": [
         [
           "Does the Alervites AT1 have a monthly fee?",
-          "No. Each radio ships with a pre-installed SIM and a 3-year data plan (800 MB a month, per Radioddity). Baofeng and Radioddity both say that when the plan ends, you send them the SIM ID and they renew it at no cost. That promise depends on the seller, so treat it as a promise, not a contract."
+          "No. Each radio ships with a pre-installed SIM and a 3-year data plan. Baofeng says that when the plan ends, you send them the SIM ID and they renew it at no additional cost. That promise depends on Baofeng, so treat it as a promise, not a contract."
         ],
         [
           "How far can the Alervites AT1 talk?",
@@ -231,7 +231,7 @@
         ]
       ],
       "updated": "December 2026",
-      "renewNote": "3-year data plan included; renewal at no cost with your SIM ID, per the sellers"
+      "renewNote": "3-year data plan included; renewal at no cost with your SIM ID, per Baofeng"
     },
     {
       "slug": "tidradio-td-m2-pro",

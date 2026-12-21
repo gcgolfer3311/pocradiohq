@@ -224,7 +224,7 @@ function buildSeoPages({ distDir, bench, SITE, BUILD_DATE }) {
     costNote: 'Rapid Radios auto-pay lowers renewal to $40, which brings four G1s to about ' + money(4 * rr.hw + 4 * 40 * 2) + '. Buying the 4-pack ($699) instead of two 2-packs saves another $99.',
     picks: [
       ['radtel-p8', 'Best overall swap', 'Clear, loud audio and a solid zinc-alloy body, SIMs included for year one and about $10 a radio to renew. Measured 1 to 2 seconds of PTT delay, tied for quickest on our bench.'],
-      ['alervites-at1', 'No renewal fee, 2 s delay', 'Baofeng\'s PoC radio: a 3-year data plan is included and the sellers say renewal after that costs nothing. We talked Arizona to Pennsylvania with clear audio and measured about 2 seconds of delay.'],
+      ['alervites-at1', 'No renewal fee, 2 s delay', 'Baofeng\'s PoC radio: a 3-year data plan is included and Baofeng says renewal after that costs nothing. We talked Arizona to Pennsylvania with clear audio and measured about 2 seconds of delay.'],
       ['tidradio-td-m2-pro', 'Works with no signal', 'A second PTT button talks on license-free FRS with no network, which Rapid Radios can\'t do. $9.99 a year to renew; about 3 seconds of delay.'],
       ['herda-hp1', 'Smallest and loudest for size', 'At 63 g it disappears on a neck strap, and the 2W speaker carries. Renewal is $25 a year, half of Rapid Radios, with 1 to 2 seconds of delay.']
     ],
